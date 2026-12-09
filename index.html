@@ -205,6 +205,32 @@
     </div>
   </footer>
 
+  <!-- State-link registry: every stable, directly loadable UI state as a real link so crawlers and
+       canvas tools can discover them. Visually hidden and removed from the accessibility tree;
+       it changes nothing in the visible design. Keep in sync with README.md → "State URLs". -->
+  <nav class="state-registry" id="state-registry" aria-hidden="true" data-state-registry>
+    <ul>
+      <li><a href="?view=collection" tabindex="-1">Collection · New In</a></li>
+      <li><a href="?view=collection&category=clothing" tabindex="-1">Collection · Clothing</a></li>
+      <li><a href="?view=collection&category=objects" tabindex="-1">Collection · Objects</a></li>
+      <li><a href="?view=collection&filters=open" tabindex="-1">Collection · filters open</a></li>
+      <li><a href="?view=collection&filters=open&material=wool" tabindex="-1">Collection · filters open and applied (wool)</a></li>
+      <li><a href="?view=collection&filters=open&material=silk&category=objects" tabindex="-1">Collection · no matches</a></li>
+      <li><a href="?quickview=alba-wool-coat" tabindex="-1">Quick view · size required</a></li>
+      <li><a href="?quickview=alba-wool-coat&size=M" tabindex="-1">Quick view · size M selected</a></li>
+      <li><a href="?bag=added&item=alba-wool-coat&size=M" tabindex="-1">Bag · added to bag success</a></li>
+      <li><a href="?bag=added&item=alba-wool-coat" tabindex="-1">Bag · added (default size)</a></li>
+      <li><a href="?bag=open" tabindex="-1">Bag · drawer</a></li>
+      <li><a href="?search=" tabindex="-1">Search · empty</a></li>
+      <li><a href="?search=wool" tabindex="-1">Search · results for wool</a></li>
+      <li><a href="?search=denim" tabindex="-1">Search · no results for denim</a></li>
+      <li><a href="?newsletter=focus" tabindex="-1">Newsletter · focused</a></li>
+      <li><a href="?newsletter=invalid" tabindex="-1">Newsletter · invalid email</a></li>
+      <li><a href="?newsletter=success" tabindex="-1">Newsletter · success</a></li>
+      <li><a href="?menu=open" tabindex="-1">Mobile · menu open</a></li>
+    </ul>
+  </nav>
+
   <!-- ========== MOBILE MENU ========== -->
   <dialog class="drawer menu" id="menu" aria-labelledby="menu-title" data-dialog="menu">
     <div class="dialog-head">

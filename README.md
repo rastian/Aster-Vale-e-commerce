@@ -49,6 +49,8 @@ Every state is a query string on `/`, so it is directly loadable, back/forward-s
 | Newsletter success | `/?newsletter=success` |
 | Mobile menu open | `/?menu=open` (at ≤ 900px) |
 
+All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every state from `/`. Add new states there and in this table.
+
 Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`. Sizes: `XS S M L` (clothing) or `One size` (objects, auto-selected). Anchors: `#materials` (editorial), `#journal`, `#newsletter`.
 
 ## Interaction rules
