@@ -40,7 +40,9 @@ Every state is a query string on `/`, so it is directly loadable, back/forward-s
 | Quick view, no size (Add disabled) | `/?quickview=alba-wool-coat` |
 | Quick view, size selected | `/?quickview=alba-wool-coat&size=M` |
 | Add-to-bag success drawer | `/?bag=added&item=alba-wool-coat&size=M` |
+| Add-to-bag success, one-size piece (size implied) | `/?bag=added&item=vale-leather-bag` |
 | Bag drawer (current contents) | `/?bag=open` |
+| Checkout step (prototype placeholder, needs a non-empty bag) | `/?bag=checkout` |
 | Search overlay, empty | `/?search=` |
 | Search results for "wool" | `/?search=wool` |
 | Search, no results | `/?search=denim` |
@@ -55,7 +57,8 @@ Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-
 
 ## Interaction rules
 
-- **Add to bag** stays disabled until a size is chosen; the note under it explains why, then confirms the size (and low stock). Adding closes the quick view and opens the bag drawer with an "Added to your bag" status, line items, quantity steppers, and the free-delivery progress toward €150.
+- **Add to bag** stays disabled until a size is chosen; the note under it explains why, then confirms the size (and low stock). Adding closes the quick view and opens the bag drawer with an "Added to your bag" status, line items, quantity steppers, and the free-delivery progress toward €150. Exactly one line is added, in the chosen size; the new line is highlighted ("Just added") and announced. A `bag=added` URL for a multi-size piece **without** `size=` adds nothing — a default size is never assumed.
+- **Checkout** shows a busy state ("Opening checkout…", `aria-busy`) and then opens the checkout step inside the drawer (`bag=checkout`): an inline notice that payment isn't set up in this prototype, an order summary, totals, a non-functional `aria-disabled` "Pay" button described by the notice, and "Back to bag". Focus moves to the drawer heading.
 - **Dialogs** are native `<dialog>` elements: Escape closes, Tab is trapped, the backdrop click closes, and focus returns to the element that opened them. Opening focuses the first meaningful control (search input, first size pill, first menu link). `body` scroll locks while one is open.
 - **Newsletter** validates on submit (`novalidate` + regex): error in clay with `role="alert"` and `aria-invalid`; typing clears it; success swaps the form for a status card and moves focus to it.
 - **Filters** render counts per option, applied chips with remove buttons, "Clear all", a live result count, and an empty state.

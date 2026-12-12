@@ -219,8 +219,9 @@
       <li><a href="?quickview=alba-wool-coat" tabindex="-1">Quick view · size required</a></li>
       <li><a href="?quickview=alba-wool-coat&size=M" tabindex="-1">Quick view · size M selected</a></li>
       <li><a href="?bag=added&item=alba-wool-coat&size=M" tabindex="-1">Bag · added to bag success</a></li>
-      <li><a href="?bag=added&item=alba-wool-coat" tabindex="-1">Bag · added (default size)</a></li>
+      <li><a href="?bag=added&item=vale-leather-bag" tabindex="-1">Bag · added (one-size piece)</a></li>
       <li><a href="?bag=open" tabindex="-1">Bag · drawer</a></li>
+      <li><a href="?bag=checkout" tabindex="-1">Bag · checkout step (prototype placeholder)</a></li>
       <li><a href="?search=" tabindex="-1">Search · empty</a></li>
       <li><a href="?search=wool" tabindex="-1">Search · results for wool</a></li>
       <li><a href="?search=denim" tabindex="-1">Search · no results for denim</a></li>
@@ -315,7 +316,7 @@
   <!-- ========== BAG ========== -->
   <dialog class="drawer" id="bag" aria-labelledby="bag-title" data-dialog="bag">
     <div class="dialog-head">
-      <h2 class="h3" id="bag-title">Your bag <span class="muted small" data-bag-title-count></span></h2>
+      <h2 class="h3" id="bag-title" tabindex="-1"><span data-bag-title-text>Your bag</span> <span class="muted small" data-bag-title-count></span></h2>
       <button class="close-btn" type="button" data-action="close" aria-label="Close bag">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -327,15 +328,7 @@
       </div>
       <div data-bag-lines></div>
     </div>
-    <div class="drawer-foot" data-bag-foot>
-      <div class="totals">
-        <div><span data-ship-label>Delivery</span><span data-ship-value></span></div>
-        <div class="progress" aria-hidden="true"><span data-ship-progress style="width:0%"></span></div>
-        <div class="grand"><span>Subtotal</span><span data-subtotal></span></div>
-      </div>
-      <button class="btn btn-block" type="button" data-action="checkout">Checkout</button>
-      <button class="btn btn-quiet btn-block" type="button" data-action="close">Continue shopping</button>
-    </div>
+    <div class="drawer-foot" data-bag-foot hidden></div>
   </dialog>
 
   <script src="js/app.js" defer></script>

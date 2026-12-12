@@ -77,7 +77,10 @@
   Object.entries(dlg).forEach(([name, d]) => {
     d.addEventListener('close', () => {
       const p = params();
-      const dirty = DIALOG_KEYS[name].some((k) => p.has(k));
+      // Only clean the URL when the user closed the dialog (its primary key is still present).
+      // When sync() closes it because the URL already moved on (e.g. quick view → bag=added
+      // carrying size=M), the URL is authoritative and must not be touched.
+      const dirty = p.has(DIALOG_KEYS[name][0]);
       if (dirty) {
         const changes = Object.fromEntries(DIALOG_KEYS[name].map((k) => [k, null]));
         if (name === 'bag') changes.size = p.has('quickview') ? p.get('size') : null;
@@ -263,29 +266,67 @@
     $('[data-bag-count-sr]').textContent = n ? `, ${n} ${n === 1 ? 'item' : 'items'}` : ', empty';
   }
 
-  function renderBag(added) {
+  const sizeText = (size) => (size && size !== 'One size' ? `, size ${size}` : '');
+
+  function renderBag(added, checkout = false) {
     const d = dlg.bag;
     const lines = readBag().map((l) => ({ ...l, p: byId(l.id) })).filter((l) => l.p);
     const n = lines.reduce((s, l) => s + l.qty, 0);
-    $('[data-bag-title-count]', d).textContent = n ? `(${n})` : '';
-    const success = $('[data-bag-success]', d);
-    const addedP = added && byId(added.id);
-    success.hidden = !addedP;
-    if (addedP) $('[data-bag-success-text]', d).textContent = `${addedP.name}${added.size && added.size !== 'One size' ? `, size ${added.size}` : ''} · ${money(addedP.price)}`;
-
+    const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+    const remaining = Math.max(0, FREE_SHIPPING - subtotal);
+    const delivery = remaining ? 8 : 0;
     const linesEl = $('[data-bag-lines]', d);
     const foot = $('[data-bag-foot]', d);
+    const success = $('[data-bag-success]', d);
+
+    if (checkout && lines.length) {
+      $('[data-bag-title-text]', d).textContent = 'Checkout';
+      $('[data-bag-title-count]', d).textContent = '';
+      success.hidden = true;
+      linesEl.innerHTML = `<div class="checkout-step">
+        <div class="bag-notice" role="status" id="checkout-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <div><strong>Payment isn’t set up in this prototype.</strong><span>Nothing is charged. Your bag is kept, so you can go back and keep browsing.</span></div>
+        </div>
+        <section class="checkout-summary" aria-labelledby="checkout-summary-title">
+          <h3 class="eyebrow" id="checkout-summary-title">Order summary</h3>
+          <ul class="checkout-lines">${lines.map((l) => `
+            <li><span>${esc(l.p.name)}${esc(sizeText(l.size))}${l.qty > 1 ? ` × ${l.qty}` : ''}</span><span>${money(l.p.price * l.qty)}</span></li>`).join('')}
+          </ul>
+        </section></div>`;
+      foot.hidden = false;
+      foot.innerHTML = `
+        <div class="totals">
+          <div><span>Subtotal</span><span>${money(subtotal)}</span></div>
+          <div><span>Delivery</span><span>${delivery ? money(delivery) : 'Free'}</span></div>
+          <div class="grand"><span>Total</span><span>${money(subtotal + delivery)}</span></div>
+        </div>
+        <button class="btn btn-block" type="button" aria-disabled="true" aria-describedby="checkout-note">Pay ${money(subtotal + delivery)}</button>
+        <button class="btn btn-quiet btn-block" type="button" data-action="open-bag">Back to bag</button>`;
+      return;
+    }
+
+    $('[data-bag-title-text]', d).textContent = 'Your bag';
+    $('[data-bag-title-count]', d).textContent = n ? `(${n})` : '';
+    const addedP = added && byId(added.id);
+    success.hidden = !addedP;
+    // Set the text after unhiding so the role="status" change is announced.
+    if (addedP) $('[data-bag-success-text]', d).textContent = `${addedP.name}${sizeText(added.size)} · ${money(addedP.price)}`;
+
     if (!lines.length) {
       linesEl.innerHTML = `<div class="bag-empty"><p class="h3">Your bag is empty.</p><p class="muted">Pieces you add will wait here for you.</p><a class="btn btn-ghost" href="?view=collection">Browse the edition</a></div>`;
       foot.hidden = true;
+      foot.innerHTML = '';
       return;
     }
     foot.hidden = false;
-    linesEl.innerHTML = `<ul class="bag-lines">${lines.map((l) => `
-      <li class="bag-line">
+    linesEl.innerHTML = `<ul class="bag-lines">${lines.map((l) => {
+      const isNew = !!addedP && l.id === added.id && l.size === added.size;
+      return `
+      <li class="bag-line${isNew ? ' is-new' : ''}">
         <span class="frame"><img src="${l.p.img}" width="600" height="750" alt=""></span>
         <div>
-          <p class="name">${esc(l.p.name)}</p>
+          <p class="name">${esc(l.p.name)}${isNew ? ' <span class="just-added">Just added</span>' : ''}</p>
           <p class="meta">${esc(l.p.colourLabel)}${l.size !== 'One size' ? ` · Size ${esc(l.size)}` : ''}</p>
           <div class="qty" aria-label="Quantity for ${esc(l.p.name)}">
             <button type="button" data-qty="-1" data-line="${l.id}|${esc(l.size)}" aria-label="Decrease quantity">−</button>
@@ -297,13 +338,15 @@
           <span class="price">${money(l.p.price * l.qty)}</span>
           <button class="remove" type="button" data-remove-line="${l.id}|${esc(l.size)}">Remove</button>
         </div>
-      </li>`).join('')}</ul>`;
-    const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
-    $('[data-subtotal]', d).textContent = money(subtotal);
-    const remaining = Math.max(0, FREE_SHIPPING - subtotal);
-    $('[data-ship-label]', d).textContent = remaining ? `Add ${money(remaining)} for complimentary EU delivery` : 'Complimentary EU delivery';
-    $('[data-ship-value]', d).textContent = remaining ? '€8' : 'Free';
-    $('[data-ship-progress]', d).style.width = `${Math.min(100, Math.round((subtotal / FREE_SHIPPING) * 100))}%`;
+      </li>`; }).join('')}</ul>`;
+    foot.innerHTML = `
+      <div class="totals">
+        <div><span>${remaining ? `Add ${money(remaining)} for complimentary EU delivery` : 'Complimentary EU delivery'}</span><span>${delivery ? money(delivery) : 'Free'}</span></div>
+        <div class="progress" aria-hidden="true"><span style="width:${Math.min(100, Math.round((subtotal / FREE_SHIPPING) * 100))}%"></span></div>
+        <div class="grand"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+      </div>
+      <button class="btn btn-block" type="button" data-action="checkout">Checkout</button>
+      <button class="btn btn-quiet btn-block" type="button" data-action="close">Continue shopping</button>`;
   }
 
   /* ---------------- Newsletter ---------------- */
@@ -383,8 +426,14 @@
     if (prod) { renderQuickView(prod, p.get('size')); openDialog(dlg.quickview); } else closeDialog(dlg.quickview);
 
     const bagState = p.get('bag');
-    if (bagState === 'added' && p.get('item')) ensureInBag(p.get('item'), p.get('size') || byId(p.get('item'))?.sizes[0]);
-    if (bagState) { renderBag(bagState === 'added' ? { id: p.get('item'), size: p.get('size') || byId(p.get('item'))?.sizes[0] } : null); openDialog(dlg.bag); }
+    let added = null;
+    if (bagState === 'added' && p.get('item')) {
+      // Only a single-size piece may resolve its size implicitly; never add a default size.
+      const ip = byId(p.get('item'));
+      const size = p.get('size') || (ip && ip.sizes.length === 1 ? ip.sizes[0] : null);
+      if (ip && size && ip.sizes.includes(size)) { ensureInBag(ip.id, size); added = { id: ip.id, size }; }
+    }
+    if (bagState) { renderBag(added, bagState === 'checkout'); openDialog(dlg.bag); }
     else closeDialog(dlg.bag);
 
     updateBagCount();
@@ -471,8 +520,15 @@
         break;
       }
       case 'checkout': {
-        t.textContent = 'Checkout is a demo — nothing is charged';
-        t.disabled = true;
+        if (t.getAttribute('aria-busy') === 'true') return;
+        t.setAttribute('aria-busy', 'true');
+        t.setAttribute('aria-disabled', 'true');
+        t.textContent = 'Opening checkout…';
+        const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+        setTimeout(() => {
+          setParams({ bag: 'checkout', item: null, size: null }, { push: true });
+          $('#bag-title').focus({ preventScroll: true });
+        }, delay);
         break;
       }
       default: break;

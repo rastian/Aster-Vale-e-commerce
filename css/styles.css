@@ -469,6 +469,31 @@ dialog:not([open]) { display: none; }
 .bag-line .qty output { min-width: 1.5rem; text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .bag-line .remove { font-size: var(--text-sm); color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; min-height: var(--tap); }
 .bag-line .remove:hover { color: var(--clay-ink); }
+.bag-line.is-new { animation: line-settle var(--dur-slow) var(--ease) both; }
+.bag-line.is-new .frame { outline: 2px solid var(--olive); outline-offset: 2px; }
+.bag-line .just-added {
+  display: inline-block; vertical-align: middle; margin-left: var(--s-2); padding: 2px 8px;
+  border-radius: var(--radius-pill); background: var(--olive); color: var(--paper);
+  font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+@keyframes line-settle { from { background: var(--bone); } to { background: transparent; } }
+
+/* Checkout step (prototype placeholder) */
+.bag-notice {
+  display: flex; gap: var(--s-3); align-items: start; padding: var(--s-4);
+  background: var(--bone); border: var(--hairline); border-radius: var(--radius);
+}
+.bag-notice svg { width: 22px; height: 22px; color: var(--clay-ink); flex: none; margin-top: 1px; }
+.bag-notice strong { display: block; font-weight: 500; }
+.bag-notice span { font-size: var(--text-sm); color: var(--ink-soft); }
+.checkout-step { display: grid; gap: var(--s-5); }
+.checkout-summary { display: grid; gap: var(--s-3); }
+.checkout-lines { display: grid; gap: var(--s-2); font-size: var(--text-sm); }
+.checkout-lines li { display: flex; justify-content: space-between; gap: var(--s-4); padding-bottom: var(--s-2); border-bottom: var(--hairline); }
+.checkout-lines li span:last-child { font-variant-numeric: tabular-nums; flex: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+#bag-title:focus { outline: none; }
+#bag-title:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 .totals { display: grid; gap: var(--s-2); font-size: var(--text-sm); }
 .totals div { display: flex; justify-content: space-between; }
 .totals .grand { font-size: var(--text-md); font-weight: 500; padding-top: var(--s-2); border-top: var(--hairline); }
