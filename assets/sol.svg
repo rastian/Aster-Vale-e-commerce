@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img">
+  <defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C06E54"/><stop offset="1" stop-color="#A95B43"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.16"/></feComponentTransfer>
+  </filter>
+  <radialGradient id="light" cx="0.25" cy="0.1" r="0.9">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient></defs>
+  <rect width="600" height="750" fill="#F4F0E7"/>
+  <g>
+    <ellipse cx="300" cy="700" rx="200" ry="14" fill="#1D1D1A" opacity=".08"/>
+    <path d="M150 230 Q300 180 450 230 L430 650 Q300 670 170 650 Z" fill="url(#g)"/>
+    <path d="M150 230 L80 300 L110 420 L170 400 Z" fill="#B16249"/>
+    <path d="M450 230 L520 300 L490 420 L430 400 Z" fill="#AC5E45"/>
+    <path d="M240 215 Q300 250 360 215 Q300 200 240 215 Z" fill="#8F4B36"/>
+    <g stroke="#9B5340" stroke-width="2" opacity=".55"><path d="M180 250 L182 650"/><path d="M195 250 L197 650"/><path d="M210 250 L212 650"/><path d="M225 250 L227 650"/><path d="M240 250 L242 650"/><path d="M255 250 L257 650"/><path d="M270 250 L272 650"/><path d="M285 250 L287 650"/><path d="M300 250 L302 650"/><path d="M315 250 L317 650"/><path d="M330 250 L332 650"/><path d="M345 250 L347 650"/><path d="M360 250 L362 650"/><path d="M375 250 L377 650"/><path d="M390 250 L392 650"/><path d="M405 250 L407 650"/><path d="M420 250 L422 650"/></g>
+    <path d="M170 650 Q300 630 430 650 L430 670 Q300 690 170 670 Z" fill="#9B5340" opacity=".8"/></g>
+  <rect width="600" height="750" fill="#000" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="750" fill="url(#light)"/>
+</svg>

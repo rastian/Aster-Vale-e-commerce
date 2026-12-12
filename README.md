@@ -1,0 +1,62 @@
+# Aster & Vale — storefront
+
+*Made slowly. Worn often.* A Berlin slow-fashion boutique: one homepage plus the interactive states needed to branch and capture flows. Dependency-free static site (HTML / CSS / vanilla JS, local SVG art) — open `index.html` from any static server; Scaff serves it directly.
+
+```
+index.html        page shell: home + collection views, menu / search / quick view / bag dialogs
+css/styles.css    tokens + components (everything visual lives here)
+js/app.js         catalogue, URL-state sync, dialogs, filters, search, bag, newsletter
+assets/*.svg      local product and editorial art (generated, tactile grain)
+```
+
+## Visual system
+
+**Colour** — `--paper #FFFCF6` (page), `--bone #F4F0E7` (surfaces, announcement, editorial band), `--ink #1D1D1A` (text, primary buttons), `--clay #B46148` (accent: ampersand, bag count, low-stock dot, invalid state), `--olive #66705B` (eyebrows, success, delivery progress), `--line #D8D1C4` (all hairlines). Text-on-light variants are deepened for 4.5:1: `--clay-ink #8E4A35`, `--olive-ink #4F5847`, `--ink-soft #5A5A54` (secondary copy).
+
+**Type** — Display serif `--font-display` (Iowan Old Style → Palatino → Baskerville → Georgia), weight 400, tracking −0.012em, used for `.display` (clamp 44–88px, line-height 1.05), `.h2`, `.h3`, card names, brand mark. UI sans `--font-ui` (system stack) for everything else: body 16/1.6, `.small` 14, `.eyebrow` 12px uppercase, 0.14em tracking in olive-ink.
+
+**Space** — 4px base, `--s-1…--s-10` (4 → 128px). Page gutter `--gutter` clamp(20–56px), max width 88rem. Sections `--s-9` (96px) on desktop, `--s-8` (64px) under 720px.
+
+**Shape** — `--radius 12px` on frames, cards, dialogs and success panels; `--radius-sm 8px` on small chips; pills for buttons, inputs and size selectors. Borders are always `1px solid var(--line)`.
+
+**Controls** — min height `--tap 44px` on every button, link row, checkbox row, size pill and chip. Focus ring `--ring`: 2px paper gap + 2px ink, on `:focus-visible` (clay ring on invalid inputs). Disabled primary: bone fill, ink-soft text, `cursor: not-allowed`.
+
+**Motion** — `--ease cubic-bezier(.2,.7,.2,1)`, 160 / 260 / 420ms. Drawers slide 24px, overlays fade-up 10px, card images scale 1.025 on hover. `prefers-reduced-motion` collapses all to 1ms.
+
+**Components** — announcement bar · sticky header (`.nav`, 72px / 64px mobile) · hero (7/5 grid, media first on mobile) · `.card` (4/5 frame, tag, hover "Quick view") · editorial band (5/4/3 grid, `.facts` list) · newsletter `.field` · collection toolbar + `.filters` aside + `.chip`s · native `<dialog>`s: `.menu` (left drawer), `.search` (top overlay), `.quickview` (centred, 2-col), `.drawer` bag (right).
+
+## State URLs
+
+Every state is a query string on `/`, so it is directly loadable, back/forward-safe, and capturable. Params compose (e.g. a quick view over the collection).
+
+| State | URL |
+| --- | --- |
+| Homepage | `/` |
+| Collection (New In) | `/?view=collection` |
+| Collection, category | `/?view=collection&category=clothing` · `…&category=objects` |
+| Collection, filters open | `/?view=collection&filters=open` |
+| Collection, filters open **and applied** | `/?view=collection&filters=open&material=wool` (also `category=`, `colour=`; comma-join for several: `material=wool,silk`) |
+| Collection, no matches | `/?view=collection&filters=open&material=silk&category=objects` |
+| Quick view, no size (Add disabled) | `/?quickview=alba-wool-coat` |
+| Quick view, size selected | `/?quickview=alba-wool-coat&size=M` |
+| Add-to-bag success drawer | `/?bag=added&item=alba-wool-coat&size=M` |
+| Bag drawer (current contents) | `/?bag=open` |
+| Search overlay, empty | `/?search=` |
+| Search results for "wool" | `/?search=wool` |
+| Search, no results | `/?search=denim` |
+| Newsletter focused | `/?newsletter=focus` |
+| Newsletter invalid email | `/?newsletter=invalid` |
+| Newsletter success | `/?newsletter=success` |
+| Mobile menu open | `/?menu=open` (at ≤ 900px) |
+
+All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every state from `/`. Add new states there and in this table.
+
+Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`. Sizes: `XS S M L` (clothing) or `One size` (objects, auto-selected). Anchors: `#materials` (editorial), `#journal`, `#newsletter`.
+
+## Interaction rules
+
+- **Add to bag** stays disabled until a size is chosen; the note under it explains why, then confirms the size (and low stock). Adding closes the quick view and opens the bag drawer with an "Added to your bag" status, line items, quantity steppers, and the free-delivery progress toward €150.
+- **Dialogs** are native `<dialog>` elements: Escape closes, Tab is trapped, the backdrop click closes, and focus returns to the element that opened them. Opening focuses the first meaningful control (search input, first size pill, first menu link). `body` scroll locks while one is open.
+- **Newsletter** validates on submit (`novalidate` + regex): error in clay with `role="alert"` and `aria-invalid`; typing clears it; success swaps the form for a status card and moves focus to it.
+- **Filters** render counts per option, applied chips with remove buttons, "Clear all", a live result count, and an empty state.
+- **Search** filters name, material, colour and description as you type, highlights matches, and offers material suggestions when nothing matches. Bag contents persist in `sessionStorage`.

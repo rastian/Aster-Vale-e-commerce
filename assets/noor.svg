@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img">
+  <defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#737E67"/><stop offset="1" stop-color="#5D6753"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.16"/></feComponentTransfer>
+  </filter>
+  <radialGradient id="light" cx="0.25" cy="0.1" r="0.9">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient></defs>
+  <rect width="600" height="750" fill="#F4F0E7"/>
+  <g>
+    <ellipse cx="300" cy="700" rx="200" ry="14" fill="#1D1D1A" opacity=".08"/>
+    <path d="M190 120 L410 120 L440 680 L320 680 L300 380 L280 680 L160 680 Z" fill="url(#g)"/>
+    <path d="M190 120 L410 120 L408 150 L192 150 Z" fill="#5A6450"/>
+    <path d="M250 150 L240 400" stroke="#55604B" stroke-width="3" opacity=".5"/>
+    <path d="M350 150 L360 400" stroke="#55604B" stroke-width="3" opacity=".5"/>
+    <path d="M220 400 L200 660" stroke="#8E9583" stroke-width="2" opacity=".35"/>
+    <path d="M380 400 L400 660" stroke="#8E9583" stroke-width="2" opacity=".35"/></g>
+  <rect width="600" height="750" fill="#000" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="750" fill="url(#light)"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+  <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EFE9DE"/><stop offset="1" stop-color="#E3DBCB"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="29" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.16"/></feComponentTransfer>
+  </filter>
+  <radialGradient id="light" cx="0.25" cy="0.1" r="0.9">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient></defs>
+  <rect width="800" height="1000" fill="#EDE7DB"/>
+  <g>
+    <rect width="800" height="1000" fill="url(#table)"/>
+    <ellipse cx="400" cy="860" rx="320" ry="30" fill="#1D1D1A" opacity=".08"/>
+    <path d="M120 760 Q400 700 680 760 L690 830 Q400 880 110 830 Z" fill="#ECE5D7"/>
+    <g transform="rotate(-2 400 700)"><path d="M120 640 Q400 580 680 640 L690 760 Q400 820 110 760 Z" fill="#B99470"/>
+    <path d="M120 640 Q400 580 680 640 L684 690 Q400 750 116 690 Z" fill="#C9A47C"/></g>
+    <g transform="rotate(2 400 580)"><path d="M160 520 Q400 470 640 520 L650 640 Q400 700 150 640 Z" fill="#A95B43"/>
+    <g stroke="#9B5340" stroke-width="2" opacity=".5"><path d="M170 525 L168 640"/><path d="M182.5 525 L180.5 640"/><path d="M195 525 L193 640"/><path d="M207.5 525 L205.5 640"/><path d="M220 525 L218 640"/><path d="M232.5 525 L230.5 640"/><path d="M245 525 L243 640"/><path d="M257.5 525 L255.5 640"/><path d="M270 525 L268 640"/><path d="M282.5 525 L280.5 640"/><path d="M295 525 L293 640"/><path d="M307.5 525 L305.5 640"/><path d="M320 525 L318 640"/><path d="M332.5 525 L330.5 640"/><path d="M345 525 L343 640"/><path d="M357.5 525 L355.5 640"/><path d="M370 525 L368 640"/><path d="M382.5 525 L380.5 640"/><path d="M395 525 L393 640"/><path d="M407.5 525 L405.5 640"/><path d="M420 525 L418 640"/><path d="M432.5 525 L430.5 640"/><path d="M445 525 L443 640"/><path d="M457.5 525 L455.5 640"/><path d="M470 525 L468 640"/><path d="M482.5 525 L480.5 640"/><path d="M495 525 L493 640"/><path d="M507.5 525 L505.5 640"/><path d="M520 525 L518 640"/><path d="M532.5 525 L530.5 640"/><path d="M545 525 L543 640"/><path d="M557.5 525 L555.5 640"/><path d="M570 525 L568 640"/><path d="M582.5 525 L580.5 640"/><path d="M595 525 L593 640"/><path d="M607.5 525 L605.5 640"/><path d="M620 525 L618 640"/><path d="M632.5 525 L630.5 640"/></g></g>
+    <g transform="rotate(-3 400 460)"><path d="M210 400 Q400 350 590 400 L602 520 Q400 580 198 520 Z" fill="#66705B"/>
+    <path d="M210 400 Q400 350 590 400 L594 440 Q400 500 206 440 Z" fill="#78826B"/></g>
+    <g transform="rotate(1.5 400 350)"><path d="M270 300 Q400 270 530 300 L540 400 Q400 450 260 400 Z" fill="#F4F0E7"/>
+    <path d="M270 300 Q400 270 530 300 L533 330 Q400 380 267 330 Z" fill="#FFFCF6"/></g>
+    <g transform="rotate(-6 400 290)"><rect x="330" y="268" width="140" height="40" rx="6" fill="#1D1D1A" opacity=".9"/>
+    <text x="400" y="294" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="18" fill="#FFFCF6" letter-spacing="3">A &amp; V</text></g></g>
+  <rect width="800" height="1000" fill="#000" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+  <rect width="800" height="1000" fill="url(#light)"/>
+</svg>

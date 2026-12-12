@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img">
+  <defs>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(29,29,26,0)"/><stop offset="1" stop-color="rgba(29,29,26,0.10)"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="31" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.16"/></feComponentTransfer>
+  </filter>
+  <radialGradient id="light" cx="0.25" cy="0.1" r="0.9">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient></defs>
+  <rect width="600" height="800" fill="#EDE7DB"/>
+  <g>
+    <rect width="600" height="800" fill="#EDE7DB"/>
+    <path d="M-20 120 Q150 60 300 140 T620 110 L620 260 Q450 320 300 250 T-20 280 Z" fill="#E3DBCB"/><path d="M-20 240 Q150 180 300 260 T620 230 L620 380 Q450 440 300 370 T-20 400 Z" fill="#F4F0E7"/><path d="M-20 360 Q150 300 300 380 T620 350 L620 500 Q450 560 300 490 T-20 520 Z" fill="#E3DBCB"/><path d="M-20 480 Q150 420 300 500 T620 470 L620 620 Q450 680 300 610 T-20 640 Z" fill="#F4F0E7"/><path d="M-20 600 Q150 540 300 620 T620 590 L620 740 Q450 800 300 730 T-20 760 Z" fill="#E3DBCB"/><path d="M-20 720 Q150 660 300 740 T620 710 L620 860 Q450 920 300 850 T-20 880 Z" fill="#F4F0E7"/>
+    <path d="M-20 420 Q150 360 300 440 T620 410" stroke="#D8D1C4" stroke-width="2" fill="none"/>
+    <rect width="600" height="800" fill="url(#shade)"/></g>
+  <rect width="600" height="800" fill="#000" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="800" fill="url(#light)"/>
+</svg>
