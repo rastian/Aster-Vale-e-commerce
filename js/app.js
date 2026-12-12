@@ -4,33 +4,67 @@
 (() => {
   'use strict';
 
-  /* ---------------- Catalogue ---------------- */
+  /* ---------------- Catalogue ----------------
+     photo: a free Unsplash photo (hotlinked, resized on the fly — see photoURL()).
+     img:   the local SVG, kept as the offline fallback. Credits render in the footer. */
   const PRODUCTS = [
     { id: 'alba-wool-coat', name: 'Alba Wool Coat', price: 240, material: 'wool', materialLabel: 'Double-faced merino wool', category: 'clothing', colour: 'camel', colourLabel: 'Camel', sizes: ['XS', 'S', 'M', 'L'], low: ['M'], tag: 'New', img: 'assets/alba.svg',
+      photo: { id: 'photo-1539533113208-f6df8cc8b543', by: 'Bundo Kim', at: 'bundo' },
       desc: 'A dropped-shoulder coat in double-faced merino from a Tyrolean mill. Unlined, so it falls close and light; horn buttons; a run of sixty.',
       details: { Fibre: '100% merino wool', 'Made in': 'Łódź, Poland', Run: '60 pieces', Care: 'Brush, air, dry clean rarely' } },
     { id: 'sol-rib-knit', name: 'Sol Rib Knit', price: 128, material: 'wool', materialLabel: 'Fine lambswool rib', category: 'clothing', colour: 'clay', colourLabel: 'Clay', sizes: ['XS', 'S', 'M', 'L'], low: [], img: 'assets/sol.svg',
+      photo: { id: 'photo-1594201528586-d65994606d74', by: 'Alessia C.', at: 'alessiac_jpg' },
       desc: 'A fine-gauge rib in lambswool, knitted in one piece so there are no side seams. Sits at the hip; the neck is wide enough to layer.',
       details: { Fibre: '100% lambswool', 'Made in': 'Berlin, Germany', Run: '50 pieces', Care: 'Hand wash cool, dry flat' } },
-    { id: 'mira-slip-dress', name: 'Mira Slip Dress', price: 165, material: 'silk', materialLabel: 'Sandwashed mulberry silk', category: 'clothing', colour: 'olive', colourLabel: 'Olive', sizes: ['XS', 'S', 'M', 'L'], low: ['XS'], img: 'assets/mira.svg',
+    { id: 'mira-slip-dress', name: 'Mira Slip Dress', price: 165, material: 'silk', materialLabel: 'Sandwashed mulberry silk', category: 'clothing', colour: 'ink', colourLabel: 'Ink', sizes: ['XS', 'S', 'M', 'L'], low: ['XS'], img: 'assets/mira.svg',
+      photo: { id: 'photo-1618037208874-021263b58d69', by: 'Filipp Romanovski', at: 'filipp_roman_photography' },
       desc: 'Bias-cut in sandwashed mulberry silk with a matte hand. Adjustable straps, no closures. Wear alone or under the Sol knit.',
       details: { Fibre: '100% mulberry silk', 'Made in': 'Berlin, Germany', Run: '40 pieces', Care: 'Hand wash cool, hang to dry' } },
     { id: 'vale-leather-bag', name: 'Vale Leather Bag', price: 190, material: 'leather', materialLabel: 'Vegetable-tanned leather', category: 'objects', colour: 'ink', colourLabel: 'Ink', sizes: ['One size'], low: [], tag: 'Last few', img: 'assets/vale.svg',
+      photo: { id: 'photo-1758542988969-39a10168b2ce', by: 'Kimia Kazemi', at: 'kimick' },
       desc: 'A soft, unlined tote in vegetable-tanned leather from a family tannery outside Florence. It darkens and softens with wear.',
       details: { Material: 'Vegetable-tanned cowhide', 'Made in': 'Florence, Italy', Run: '45 pieces', Care: 'Condition twice a year' } },
     { id: 'ines-cotton-shirt', name: 'Ines Cotton Shirt', price: 95, material: 'cotton', materialLabel: 'Brushed organic cotton', category: 'clothing', colour: 'bone', colourLabel: 'Bone', sizes: ['S', 'M', 'L'], low: [], img: 'assets/ines.svg',
+      photo: { id: 'photo-1752825609278-f9696bc9d7bd', by: 'Reistor', at: 'reistor' },
       desc: 'A generous shirt in brushed organic cotton with a soft collar and corozo buttons. Long enough to tuck or leave.',
       details: { Fibre: '100% organic cotton', 'Made in': 'Łódź, Poland', Run: '60 pieces', Care: 'Machine wash cool' } },
     { id: 'noor-linen-trouser', name: 'Noor Linen Trouser', price: 140, material: 'linen', materialLabel: 'Heavy Normandy linen', category: 'clothing', colour: 'olive', colourLabel: 'Olive', sizes: ['S', 'M', 'L'], low: ['L'], img: 'assets/noor.svg',
+      photo: { id: 'photo-1789110519338-8b8d7f35872a', by: 'Engin Akyurt', at: 'enginakyurt' },
       desc: 'A wide, pleated trouser in heavy undyed-then-dyed Normandy linen. Elasticated at the back of the waist only.',
       details: { Fibre: '100% linen', 'Made in': 'Berlin, Germany', Run: '50 pieces', Care: 'Machine wash cool, line dry' } },
     { id: 'lune-wool-throw', name: 'Lune Wool Throw', price: 210, material: 'wool', materialLabel: 'Brushed merino wool', category: 'objects', colour: 'bone', colourLabel: 'Bone', sizes: ['One size'], low: [], img: 'assets/lune.svg',
+      photo: { id: 'photo-1640794334953-47993ef59351', by: 'Kadarius Seegars', at: 'kseegars' },
       desc: 'A brushed merino throw woven on a 1960s loom, finished with a hand-knotted fringe. 140 × 200 cm.',
       details: { Fibre: '100% merino wool', 'Made in': 'Tyrol, Austria', Run: '40 pieces', Care: 'Air, spot clean' } },
     { id: 'tove-linen-apron', name: 'Tove Linen Apron', price: 64, material: 'linen', materialLabel: 'Washed linen', category: 'objects', colour: 'clay', colourLabel: 'Clay', sizes: ['One size'], low: [], img: 'assets/tove.svg',
+      photo: { id: 'photo-1729774092713-3366cf46531d', by: 'Golden Horn Bridge', at: 'goldenhornbridge' },
       desc: 'A cross-back apron in washed linen with two deep pockets. Made from the offcuts of the Noor trouser.',
       details: { Fibre: '100% linen', 'Made in': 'Berlin, Germany', Run: '60 pieces', Care: 'Machine wash cool' } },
   ];
+  /* Page imagery (hero + editorial) — same source, credited alongside the products. */
+  const PAGE_PHOTOS = [
+    { id: 'photo-1646270968349-dafd9f758e93', by: 'Meg MacDonald', at: 'missmeg_mac' },
+    { id: 'photo-1634120455427-d4db69777fdc', by: 'Kateryna Hliznitsova', at: 'kate_gliz' },
+    { id: 'photo-1737337677995-25114f88ac5e', by: 'BBC Creative', at: 'bethbapchurch' },
+  ];
+
+  /* ---------------- Product imagery ----------------
+     Unsplash resizes and crops server-side: fit=crop + w/h gives a 4:5 frame at any width,
+     auto=format serves WebP/AVIF where supported. A delegated error handler swaps in the
+     local SVG if the network image fails, so every state still renders offline. */
+  const UNSPLASH = 'https://images.unsplash.com/';
+  const photoURL = (photo, w, ratio = 1.25) => `${UNSPLASH}${photo.id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * ratio)}&q=80`;
+  function productImg(p, { alt = '', sizes = '25vw', widths = [320, 480, 640, 960], lazy = true } = {}) {
+    const srcset = widths.map((w) => `${photoURL(p.photo, w)} ${w}w`).join(', ');
+    return `<img src="${photoURL(p.photo, widths[1] || widths[0])}" srcset="${srcset}" sizes="${sizes}" width="600" height="750" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} data-fallback="${p.img}">`;
+  }
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
+    if (img.parentElement instanceof HTMLPictureElement) $$('source', img.parentElement).forEach((s) => s.remove());
+    img.removeAttribute('srcset'); img.removeAttribute('sizes');
+    img.src = img.dataset.fallback; delete img.dataset.fallback;
+  }, true);
   const HOME_IDS = ['alba-wool-coat', 'sol-rib-knit', 'mira-slip-dress', 'vale-leather-bag'];
   const FACETS = ['material', 'category', 'colour'];
   const FREE_SHIPPING = 150;
@@ -100,7 +134,7 @@
     return `
       <li class="card">
         <div class="frame">
-          <img src="${p.img}" width="600" height="750" alt="${esc(p.name)} in ${esc(p.colourLabel.toLowerCase())}" loading="lazy">
+          ${productImg(p, { alt: `${p.name} in ${p.colourLabel.toLowerCase()}`, sizes: '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw' })}
           ${tag}
           <button class="quick" type="button" data-quickview="${p.id}" aria-haspopup="dialog" aria-label="Quick view: ${esc(p.name)}">Quick view</button>
         </div>
@@ -112,6 +146,15 @@
       </li>`;
   }
   $('[data-home-grid]').innerHTML = HOME_IDS.map((id) => cardHTML(byId(id))).join('');
+
+  /* Photo credits (Unsplash licence: attribution appreciated, not required) */
+  (() => {
+    const seen = new Set();
+    const credits = [...PRODUCTS.map((p) => p.photo), ...PAGE_PHOTOS]
+      .filter((ph) => !seen.has(ph.at) && seen.add(ph.at))
+      .map((ph) => `<a href="https://unsplash.com/@${esc(ph.at)}?utm_source=aster_and_vale&utm_medium=referral" rel="noopener">${esc(ph.by)}</a>`);
+    $('[data-photo-credits]').innerHTML = `Photography via <a href="https://unsplash.com/?utm_source=aster_and_vale&utm_medium=referral" rel="noopener">Unsplash</a>: ${credits.join(', ')}.`;
+  })();
 
   /* ---------------- Collection ---------------- */
   const views = { home: $('[data-view="home"]'), collection: $('[data-view="collection"]') };
@@ -206,7 +249,7 @@
     status.innerHTML = `<span>${hits.length} ${hits.length === 1 ? 'result' : 'results'} for <mark>“${esc(q)}”</mark></span><a class="link" href="?view=collection&search=">Browse all pieces <span class="arrow" aria-hidden="true">→</span></a>`;
     body.innerHTML = `<ul class="results">${hits.map((p) => `
       <li><button class="result" type="button" data-quickview="${p.id}" aria-haspopup="dialog">
-        <span class="frame"><img src="${p.img}" width="600" height="750" alt="" loading="lazy"></span>
+        <span class="frame">${productImg(p, { sizes: '(max-width: 640px) 50vw, 25vw' })}</span>
         <span class="name">${highlight(p.name, q)}</span>
         <span class="meta"><span>${highlight(p.materialLabel, q)}</span><b>${money(p.price)}</b></span>
       </button></li>`).join('')}</ul>`;
@@ -217,8 +260,11 @@
     const d = dlg.quickview;
     const single = p.sizes.length === 1;
     const selected = single ? p.sizes[0] : (p.sizes.includes(size) ? size : null);
-    const img = $('[data-qv-img]', d);
-    if (img.getAttribute('src') !== p.img) { img.src = p.img; img.alt = `${p.name} in ${p.colourLabel.toLowerCase()}`; }
+    const media = $('.qv-media', d);
+    if (media.dataset.product !== p.id) {
+      media.dataset.product = p.id;
+      media.innerHTML = productImg(p, { alt: `${p.name} in ${p.colourLabel.toLowerCase()}`, sizes: '(max-width: 760px) 100vw, 480px', widths: [480, 720, 960, 1200], lazy: false });
+    }
     $('[data-qv-eyebrow]', d).textContent = `${p.category === 'objects' ? 'Objects' : 'Clothing'} · Edition 04`;
     $('[data-qv-name]', d).textContent = p.name;
     $('[data-qv-price]', d).textContent = money(p.price);
@@ -324,7 +370,7 @@
       const isNew = !!addedP && l.id === added.id && l.size === added.size;
       return `
       <li class="bag-line${isNew ? ' is-new' : ''}">
-        <span class="frame"><img src="${l.p.img}" width="600" height="750" alt=""></span>
+        <span class="frame">${productImg(l.p, { sizes: '80px', widths: [160, 240], lazy: false })}</span>
         <div>
           <p class="name">${esc(l.p.name)}${isNew ? ' <span class="just-added">Just added</span>' : ''}</p>
           <p class="meta">${esc(l.p.colourLabel)}${l.size !== 'One size' ? ` · Size ${esc(l.size)}` : ''}</p>

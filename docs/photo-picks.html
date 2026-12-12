@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Photo picks — contact sheet</title>
+<style>
+  body { margin: 24px; font: 13px/1.4 system-ui; background: #FFFCF6; color: #1D1D1A; }
+  h2 { font: 400 20px Georgia, serif; margin: 28px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  figure { margin: 0; }
+  .f { aspect-ratio: 4/5; background: #F4F0E7; border: 1px solid #D8D1C4; border-radius: 10px; overflow: hidden; }
+  .f img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  figcaption { margin-top: 6px; color: #5A5A54; }
+  b { color: #1D1D1A; }
+</style>
+<script>
+  const S = (id, label) => `<figure><div class="f"><img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=320&h=400&q=70" loading="lazy"></div><figcaption><b>${label}</b><br>${id}</figcaption></figure>`;
+  const section = (title, items) => `<h2>${title}</h2><div class="row">${items.map(([id, l]) => S(id, l)).join('')}</div>`;
+  const sheet = {
+    'Alba Wool Coat (camel)': [
+      ['photo-1539533113208-f6df8cc8b543', 'A1 brown single-breasted (Bundo Kim)'],
+      ['photo-1539533018447-63fcce2678e3', 'A2 brown notched lapel (Bundo Kim)'],
+      ['photo-1619603364904-c0498317e145', 'A3 man brown coat (Chernus)'],
+      ['photo-1678700266327-8959be9622fd', 'A4 tan coat sunglasses (Stachmann)'],
+      ['photo-1635097247472-dfc3e652db97', 'A5 tan coat black jeans (Pan\'kiv)'],
+      ['photo-1592818628487-b273941a7849', 'A6 brown coat white building (Pop)'],
+    ],
+    'Sol Rib Knit (clay)': [
+      ['photo-1634901581982-6b408cf4226a', 'S1 three sweaters on bed (Hliznitsova)'],
+      ['photo-1575483880600-89bdd2b814b7', 'S2 orange turtleneck (Namane)'],
+      ['photo-1606930525171-21d5f4a9b280', 'S3 brown turtleneck wicker (Hanna)'],
+      ['photo-1606930531655-679321a636a4', 'S4 brown sweater covering face (Hanna)'],
+      ['photo-1671571943833-b3d2cb773579', 'S5 orange sweater (Dummer)'],
+      ['photo-1710503703634-355637cfe563', 'S6 red sweater outside (Sheedy)'],
+      ['photo-1773747310662-e7cc9e681226', 'S7 brown knit on hanger (Pakhomova)'],
+      ['photo-1594201528586-d65994606d74', 'S8 rust knit torso (Alessia)'],
+      ['photo-1612629779374-a8432d338af5', 'S9 red knit held (Zoe)'],
+      ['photo-1765296123897-1650215ad87c', 'S10 rust oversized (Studenets)'],
+    ],
+    'Mira Slip Dress (olive silk)': [
+      ['photo-1724891793770-49b41a5c9731', 'M1 green dress on rack (Adamyan)'],
+      ['photo-1773858442205-86b5811b7922', 'M2 green dress market (K Studios)'],
+      ['photo-1677510410575-8014b47fe8eb', 'M3 green dress mirror (Simonini)'],
+      ['photo-1706816997334-c51bcd0f52e0', 'M4 long dress hallway (hamdi)'],
+    ],
+    'Vale Leather Bag (ink)': [
+      ['photo-1758542988969-39a10168b2ce', 'V1 black bag white wall (kazemi)'],
+      ['photo-1614179689702-355944cd0918', 'V2 black bag bed sheet (Chouette)'],
+      ['photo-1603219527847-24c87f552a77', 'V3 sling bag wood table (Sadkov)'],
+      ['photo-1635764137310-1943f964aa6f', 'V4 purse on bench (Melnychuk)'],
+    ],
+    'Ines Cotton Shirt (bone)': [
+      ['photo-1604506847073-4a8e18e07d92', 'I1 white shirt hanger (Coffman)'],
+      ['photo-1603252109303-2751441dd157', 'I2 shirt hanger camel bg (Nimble Made)'],
+      ['photo-1752825609278-f9696bc9d7bd', 'I3 linen shirt on model (Reistor)'],
+      ['photo-1713881587420-113c1c43e28a', 'I4 shirt on line (dayong)'],
+    ],
+    'Noor Linen Trouser (olive)': [
+      ['photo-1789110519338-8b8d7f35872a', 'N1 green trousers from behind (akyurt)'],
+      ['photo-1789110520410-4fce7246f844', 'N2 sage drawstring (akyurt)'],
+      ['photo-1789110520148-bb52ba37759b', 'N3 brown linen drawstring (akyurt)'],
+      ['photo-1714030282710-4f003762bfb1', 'N4 green cargo (kazemi)'],
+    ],
+    'Lune Wool Throw (bone)': [
+      ['photo-1548536207-7b32566ca27d', 'L1 beige throw on chair (Kate P)'],
+      ['photo-1602706294170-1fed8eecd9f9', 'L2 cream knit texture (Kozachenko)'],
+      ['photo-1731404247714-f19f610b32d4', 'L3 stacked blankets (Evans)'],
+      ['photo-1630371223757-d8c8e04a3770', 'L4 textile on basket (Langevin)'],
+    ],
+    'Tove Linen Apron (clay)': [
+      ['photo-1729774092713-3366cf46531d', 'T1 brown apron (GHB)'],
+      ['photo-1729774093068-7621bd089fa1', 'T2 brown apron darker (GHB)'],
+      ['photo-1729774093075-46be05b545fb', 'T3 orange apron stairs (GHB)'],
+      ['photo-1729774097914-9288529f1208', 'T4 orange apron static (GHB)'],
+    ],
+    'Mira round 2': [
+      ['photo-1560011081-088f8a6bd9e6', 'M5 vintage slips hanger (Crop)'],
+      ['photo-1791343332157-f067f51e02c0', 'M6 white satin slip black bg (Enesi)'],
+      ['photo-1618037208874-021263b58d69', 'M7 black slip window (Romanovski)'],
+      ['photo-1594019739447-6c8a1d744d61', 'M8 black slip blush bg (Pankiv)'],
+      ['photo-1599459182710-e539ea96daff', 'M9 brown dress (Hliznitsova)'],
+      ['photo-1790802162556-453f0527091f', 'M10 satin slip brick (Nazina)'],
+    ],
+    'Lune round 2': [
+      ['photo-1578966244071-6064f90ce356', 'L5 white shawl (Hoyuela)'],
+      ['photo-1637819976869-928427bd7380', 'L6 folded knit stack (Sokolov)'],
+      ['photo-1640794334953-47993ef59351', 'L7 white blanket chair (Seegars)'],
+      ['photo-1733142181722-1ebecc09635b', 'L8 blankets on chair (Rodrigues)'],
+      ['photo-1733142182079-de64a5c25637', 'L9 blankets table (Rodrigues)'],
+      ['photo-1610428011552-734764c290ee', 'L10 tassels (Serhan)'],
+    ],
+    'HERO (4:5 folded stack)': [
+      ['photo-1760013531865-89ff324f83a6', 'H1 stack neutral (Azimova)'],
+      ['photo-1646270968349-dafd9f758e93', 'H2 stack warm (MacDonald)'],
+      ['photo-1641642231157-0849081598a2', 'H3 stack on chair (Stories)'],
+      ['photo-1634653131107-ecc30d4501ac', 'H4 stack mixed (Hliznitsova)'],
+      ['photo-1601379327928-bedfaf9da2d0', 'H5 white+brown knits (Hliznitsova)'],
+    ],
+    'EDITORIAL 1 (wool folds)': [
+      ['photo-1634120455427-d4db69777fdc', 'E1 folded blanket (Hliznitsova)'],
+      ['photo-1705493254146-710211d851fa', 'E2 brown tan folds (Volkov)'],
+      ['photo-1666112514265-a432cd607ce1', 'E3 white cloth (Sheikh)'],
+    ],
+    'EDITORIAL 2 (label / hands)': [
+      ['photo-1677779817420-b3ad7a4a1f2c', 'F1 knitwear label (Schick)'],
+      ['photo-1737337677995-25114f88ac5e', 'F2 hand sewing (BBC Creative)'],
+      ['photo-1745091951477-68d50e28f2a9', 'F3 lace tag (Tochilko)'],
+      ['photo-1764298493253-e49696c110e7', 'F4 sewing red trim (byhome)'],
+    ],
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const only = new URLSearchParams(location.search).get('s');
+    const want = only ? only.split(',') : null;
+    document.body.insertAdjacentHTML('beforeend', Object.entries(sheet)
+      .filter(([t]) => !want || want.some((w) => t.toLowerCase().includes(w.toLowerCase())))
+      .map(([t, i]) => section(t, i)).join(''));
+  });
+</script>

@@ -61,7 +61,15 @@
           </div>
           <div class="hero-media rise">
             <figure class="frame">
-              <img src="assets/hero.svg" width="800" height="1000" alt="Layered winter pieces in camel, clay and olive wool, folded on a linen table" fetchpriority="high">
+              <picture>
+                <!-- ≤900px the hero frame is 5:4, so ask Unsplash for a landscape crop centred on the stack -->
+                <source media="(max-width: 900px)" sizes="100vw"
+                        srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=640&amp;h=512&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=960&amp;h=768&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=1400&amp;h=1120&amp;q=80 1400w">
+                <img src="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80"
+                     srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=640&amp;h=800&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=1400&amp;h=1750&amp;q=80 1400w"
+                     sizes="40vw"
+                     width="800" height="1000" alt="Folded knits in camel, clay and cream stacked on a bone-coloured table" fetchpriority="high" data-fallback="assets/hero.svg">
+              </picture>
             </figure>
             <figcaption class="hero-caption">Alba coat · Sol knit · Berlin, Nov.</figcaption>
           </div>
@@ -94,10 +102,16 @@
             <a class="link" href="?search=wool">Read about our wool <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <figure class="frame tall">
-            <img src="assets/editorial-1.svg" width="600" height="800" alt="Folds of undyed merino cloth catching soft window light" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
+                 srcset="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
+                 sizes="(max-width: 900px) 50vw, 30vw"
+                 width="600" height="800" alt="Folds of camel and undyed merino cloth catching soft window light" loading="lazy" data-fallback="assets/editorial-1.svg">
           </figure>
           <figure class="frame short">
-            <img src="assets/editorial-2.svg" width="600" height="800" alt="A woven care label reading Aster and Vale, edition 04" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
+                 srcset="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
+                 sizes="(max-width: 900px) 50vw, 30vw"
+                 width="600" height="800" alt="Hands hand-stitching a cream cotton garment in the atelier" loading="lazy" data-fallback="assets/editorial-2.svg">
           </figure>
         </div>
       </section>
@@ -202,6 +216,7 @@
         <span>© 2024 Aster &amp; Vale GmbH</span>
         <span>Made slowly. Worn often.</span>
       </div>
+      <p class="footer-credits" data-photo-credits></p>
     </div>
   </footer>
 
@@ -283,7 +298,7 @@
 
   <!-- ========== QUICK VIEW ========== -->
   <dialog class="quickview" id="quickview" aria-labelledby="qv-name" data-dialog="quickview">
-    <div class="qv-media"><img data-qv-img src="" alt="" width="600" height="750"></div>
+    <div class="qv-media"></div>
     <div class="qv-body">
       <div class="dialog-head">
         <p class="eyebrow" data-qv-eyebrow>Quick view</p>

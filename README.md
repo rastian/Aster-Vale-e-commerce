@@ -1,13 +1,20 @@
 # Aster & Vale — storefront
 
-*Made slowly. Worn often.* A Berlin slow-fashion boutique: one homepage plus the interactive states needed to branch and capture flows. Dependency-free static site (HTML / CSS / vanilla JS, local SVG art) — open `index.html` from any static server; Scaff serves it directly.
+*Made slowly. Worn often.* A Berlin slow-fashion boutique: one homepage plus the interactive states needed to branch and capture flows. Dependency-free static site (HTML / CSS / vanilla JS) — open `index.html` from any static server; Scaff serves it directly.
 
 ```
 index.html        page shell: home + collection views, menu / search / quick view / bag dialogs
 css/styles.css    tokens + components (everything visual lives here)
-js/app.js         catalogue, URL-state sync, dialogs, filters, search, bag, newsletter
-assets/*.svg      local product and editorial art (generated, tactile grain)
+js/app.js         catalogue (incl. photo ids), URL-state sync, dialogs, filters, search, bag, newsletter
+assets/*.svg      local SVG art — now the offline fallback behind the photos
+docs/photo-picks.html  contact sheet of the Unsplash candidates considered per product (for re-picking)
 ```
+
+## Imagery
+
+Product, hero and editorial images are free **Unsplash** photos, hotlinked from `images.unsplash.com` and resized/cropped server-side (`fit=crop&w=…&h=…` gives the 4:5 frame; `auto=format` serves WebP/AVIF). Each product in `PRODUCTS` carries `photo: { id, by, at }`; `productImg(p, { sizes, widths })` in `js/app.js` builds the `<img>` with `srcset`/`sizes`, and the hero/editorial `<img>`s in `index.html` are written out by hand. A delegated `error` listener swaps any failed image for its `data-fallback` SVG, so every state still renders offline. Photographer credits are rendered into `.footer-credits` from the catalogue (Unsplash licence: free to use, attribution appreciated). The hero uses `<picture>` with a focal-point landscape crop under 900px, where the frame is 5:4.
+
+To swap a photo: pick a non-Unsplash+ image, paste its `photo-…` id into the catalogue (or the hero/editorial URLs) with the photographer's name and handle; no other change is needed.
 
 ## Visual system
 
