@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Aster &amp; Vale</title>
+  <meta name="description" content="Write, call or come by the atelier. Delivery, returns, repairs and sizing — everything you need before you write.">
+  <meta name="theme-color" content="#FFFCF6">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <p class="announce" role="status"><a href="../contact/#delivery">Complimentary EU delivery over €150 <span class="arrow" aria-hidden="true">→</span></a></p>
+
+  <header class="header">
+    <nav class="wrap nav" aria-label="Primary">
+      <button class="icon-btn menu-btn" type="button" data-action="open-menu" aria-haspopup="dialog" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="sr-only">Open menu</span>
+      </button>
+
+      <a class="brand" href="../" aria-label="Aster &amp; Vale — home">Aster <span class="amp">&amp;</span> Vale</a>
+
+      <ul class="nav-links">
+        <li><a href="../collection/" data-route="collection">New In</a></li>
+        <li><a href="../collection/?category=clothing" data-route="collection" data-match="category=clothing">Clothing</a></li>
+        <li><a href="../collection/?category=objects" data-route="collection" data-match="category=objects">Objects</a></li>
+        <li><a href="../journal/" data-route="journal">Journal</a></li>
+        <li><a href="../about/" data-route="about">About</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button class="icon-btn" type="button" data-action="open-search" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+          <span class="label">Search</span><span class="sr-only">, opens dialog</span>
+        </button>
+        <button class="icon-btn" type="button" data-action="open-bag" aria-haspopup="dialog" aria-controls="bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="label">Bag</span><span class="count" data-bag-count aria-hidden="true"></span>
+          <span class="sr-only" data-bag-count-sr>, empty</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="wrap">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+        <h1 class="display" style="font-size:var(--text-2xl)">Contact</h1>
+        <p class="lede">Write, call, or come by the atelier. We reply within two working days — faster on Thursdays to Saturdays, when the shop is open.</p>
+      </div>
+
+      <section class="section split" aria-labelledby="reach-title" style="padding-top:0">
+        <div class="stack" id="visit">
+          <p class="eyebrow">Reach us</p>
+          <h2 class="h2" id="reach-title">The atelier</h2>
+          <ul class="facts" style="margin-top:var(--s-4)">
+            <li><span>Email</span><span><a href="mailto:hello@asterandvale.de">hello@asterandvale.de</a></span></li>
+            <li><span>Telephone</span><span><a href="tel:+493012345678">+49 30 1234 5678</a></span></li>
+            <li><span>Atelier</span><span>Linienstraße 142, 10115 Berlin</span></li>
+            <li><span>Open</span><span>Thursday to Saturday, 12–19h</span></li>
+          </ul>
+          <p class="muted small" style="margin-top:var(--s-3)">No appointment needed for the shop. For a fitting or a repair, write first so we can set time aside.</p>
+        </div>
+
+        <div class="stack" id="contact-form">
+          <p class="eyebrow">Send a note</p>
+          <h2 class="h2">We read everything.</h2>
+          <form class="contact-form" novalidate data-contact style="margin-top:var(--s-4)">
+            <div class="form-row">
+              <div class="field">
+                <label for="c-name">Name</label>
+                <input class="input" id="c-name" name="name" type="text" autocomplete="name" aria-describedby="c-name-msg" required>
+                <p class="msg" id="c-name-msg" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="c-email">Email address</label>
+                <input class="input" id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="c-email-msg" required>
+                <p class="msg" id="c-email-msg" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-topic">Topic</label>
+              <select class="input" id="c-topic" name="topic">
+                <option value="order">An order</option>
+                <option value="repairs">Repairs</option>
+                <option value="sizing">Sizing and fit</option>
+                <option value="visit">Visiting the atelier</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea class="input" id="c-message" name="message" rows="5" aria-describedby="c-message-msg" required></textarea>
+              <p class="msg" id="c-message-msg" aria-live="polite"></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="submit">Send</button>
+              <p class="hint">We reply within two working days.</p>
+            </div>
+          </form>
+          <div class="success-card rise" role="status" tabindex="-1" data-contact-success hidden style="margin-top:var(--s-4)">
+            <p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg> Thank you — we've got it.</p>
+            <p class="muted">Expect a reply within two working days. If it's about a repair, we'll tell you when to bring the piece in or where to send it.</p>
+            <a class="link" href="../collection/">Browse the edition <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="editorial section" aria-labelledby="help-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="stack">
+            <p class="eyebrow">Good to know</p>
+            <h2 class="h2" id="help-title">Before you write.</h2>
+          </div>
+        </div>
+        <div class="help-grid">
+          <article id="delivery" aria-labelledby="delivery-title">
+            <h3 class="h3" id="delivery-title">Delivery &amp; returns</h3>
+            <p class="muted">Every piece ships from Berlin within 2–4 working days. EU delivery is €8, complimentary over €150. Outside the EU, write to us first and we'll quote the carrier's rate.</p>
+            <p class="muted">Returns are welcome within 30 days, unworn and with the ticket attached. Email us for a label; we refund within five days of the piece arriving back.</p>
+          </article>
+          <article id="repairs" aria-labelledby="repairs-title">
+            <h3 class="h3" id="repairs-title">Repairs</h3>
+            <p class="muted">Anything we made, we repair — for life, for free, in the atelier. Worn cuffs, pulled knits, lost buttons, a lining that has given up.</p>
+            <p class="muted">Bring the piece in on a Thursday, Friday or Saturday, or post it to us. Either way, write first so we know it's coming. Most repairs are back with you in two to three weeks.</p>
+            <a class="link" href="?topic=repairs#contact-form">Write to us about a repair <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+          <article id="sizing" aria-labelledby="sizing-title">
+            <h3 class="h3" id="sizing-title">Sizing &amp; fit</h3>
+            <p class="muted">Clothing comes in XS to L and is cut generously; most people take their usual size. Objects are one size. When a size sells out it stays out — each edition is cut once.</p>
+            <ul class="facts">
+              <li><span>XS</span><span>Chest 84 · Waist 66 cm</span></li>
+              <li><span>S</span><span>Chest 90 · Waist 72 cm</span></li>
+              <li><span>M</span><span>Chest 96 · Waist 78 cm</span></li>
+              <li><span>L</span><span>Chest 102 · Waist 84 cm</span></li>
+            </ul>
+            <a class="link" href="?topic=sizing#contact-form">Not sure? Ask us about fit <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../">Aster <span class="amp">&amp;</span> Vale</a>
+          <p class="muted small" style="max-width:28ch;margin-top:var(--s-2)">Slow fashion atelier. Linienstraße 142, 10115 Berlin. Open Thu–Sat, 12–19h.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul><li><a href="../collection/">New In</a></li><li><a href="../collection/?category=clothing">Clothing</a></li><li><a href="../collection/?category=objects">Objects</a></li></ul>
+        </div>
+        <div>
+          <h4>Atelier</h4>
+          <ul><li><a href="../about/">About</a></li><li><a href="../journal/">Journal</a></li><li><a href="../#materials">Materials</a></li><li><a href="../#newsletter">Newsletter</a></li></ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul><li><a href="../contact/#delivery">Delivery &amp; returns</a></li><li><a href="../contact/#repairs">Repairs</a></li><li><a href="../contact/">Contact</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Aster &amp; Vale GmbH</span>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="../legal/#imprint">Imprint</a>
+          <a href="../legal/#privacy">Privacy</a>
+          <a href="../legal/#terms">Terms</a>
+        </nav>
+        <span>Made slowly. Worn often.</span>
+      </div>
+      <p class="footer-credits" data-photo-credits></p>
+    </div>
+  </footer>
+
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

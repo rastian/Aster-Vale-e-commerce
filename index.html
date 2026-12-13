@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aster &amp; Vale — Made slowly. Worn often.</title>
   <meta name="description" content="Small-run layers in natural fibres, designed in Berlin and made with people we know.">
   <meta name="theme-color" content="#FFFCF6">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <p class="announce" role="status"><a href="?view=contact#delivery">Complimentary EU delivery over €150 <span class="arrow" aria-hidden="true">→</span></a></p>
+  <p class="announce" role="status"><a href="./contact/#delivery">Complimentary EU delivery over €150 <span class="arrow" aria-hidden="true">→</span></a></p>
 
   <header class="header">
     <nav class="wrap nav" aria-label="Primary">
@@ -21,14 +21,14 @@
         <span class="sr-only">Open menu</span>
       </button>
 
-      <a class="brand" href="./" data-route="home" aria-label="Aster &amp; Vale — home">Aster <span class="amp">&amp;</span> Vale</a>
+      <a class="brand" href="./" aria-label="Aster &amp; Vale — home">Aster <span class="amp">&amp;</span> Vale</a>
 
       <ul class="nav-links">
-        <li><a href="?view=collection" data-route="collection">New In</a></li>
-        <li><a href="?view=collection&category=clothing" data-route="collection" data-match="category=clothing">Clothing</a></li>
-        <li><a href="?view=collection&category=objects" data-route="collection" data-match="category=objects">Objects</a></li>
-        <li><a href="?view=journal" data-route="journal">Journal</a></li>
-        <li><a href="?view=about" data-route="about">About</a></li>
+        <li><a href="./collection/" data-route="collection">New In</a></li>
+        <li><a href="./collection/?category=clothing" data-route="collection" data-match="category=clothing">Clothing</a></li>
+        <li><a href="./collection/?category=objects" data-route="collection" data-match="category=objects">Objects</a></li>
+        <li><a href="./journal/" data-route="journal">Journal</a></li>
+        <li><a href="./about/" data-route="about">About</a></li>
       </ul>
 
       <div class="nav-tools">
@@ -47,397 +47,137 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ========== HOME ========== -->
-    <div data-view="home">
-      <section class="wrap hero" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy rise">
-            <p class="eyebrow">Edition 04 · Winter</p>
-            <h1 class="display" id="hero-title">Made slowly. Worn often.</h1>
-            <p class="lede">Small-run layers in natural fibres, designed in Berlin and made with people we know.</p>
-            <div class="hero-ctas">
-              <a class="btn" href="?view=collection">Shop the winter edit</a>
-              <a class="btn btn-ghost" href="#materials">Explore our materials</a>
-            </div>
-          </div>
-          <div class="hero-media rise">
-            <figure class="frame">
-              <picture>
-                <!-- ≤900px the hero frame is 5:4, so ask Unsplash for a landscape crop centred on the stack -->
-                <source media="(max-width: 900px)" sizes="100vw"
-                        srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=640&amp;h=512&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=960&amp;h=768&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=1400&amp;h=1120&amp;q=80 1400w">
-                <img src="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80"
-                     srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=640&amp;h=800&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=1400&amp;h=1750&amp;q=80 1400w"
-                     sizes="40vw"
-                     width="800" height="1000" alt="Folded knits in camel, clay and cream stacked on a bone-coloured table" fetchpriority="high" data-fallback="assets/hero.svg">
-              </picture>
-            </figure>
-            <figcaption class="hero-caption">Alba coat · Sol knit · Berlin, Nov.</figcaption>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy rise">
+          <p class="eyebrow">Edition 04 · Winter</p>
+          <h1 class="display" id="hero-title">Made slowly. Worn often.</h1>
+          <p class="lede">Small-run layers in natural fibres, designed in Berlin and made with people we know.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="./collection/">Shop the winter edit</a>
+            <a class="btn btn-ghost" href="#materials">Explore our materials</a>
           </div>
         </div>
-      </section>
-
-      <section class="wrap section" aria-labelledby="edit-title" style="padding-top:0">
-        <div class="section-head">
-          <div class="stack">
-            <p class="eyebrow">The winter edit</p>
-            <h2 class="h2" id="edit-title">Four pieces, one season.</h2>
-          </div>
-          <a class="link" href="?view=collection">View all pieces <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <ul class="grid" data-home-grid></ul>
-      </section>
-
-      <section class="editorial section" id="materials" aria-labelledby="materials-title">
-        <div class="wrap editorial-grid" id="journal">
-          <div class="editorial-copy">
-            <p class="eyebrow">Journal · Materials</p>
-            <h2 class="h2" id="materials-title">Considered layers, limited runs.</h2>
-            <p class="lede">We cut each edition in runs of forty to sixty. Merino from a Tyrolean mill, undyed linen from Normandy, leather from a tannery outside Florence that still works by hand. Nothing is made to be replaced.</p>
-            <ul class="facts">
-              <li><span>Fibres</span><span>Merino, lambswool, linen, mulberry silk</span></li>
-              <li><span>Made in</span><span>Berlin · Łódź · Florence</span></li>
-              <li><span>Run size</span><span>40–60 pieces per style</span></li>
-              <li><span>Repairs</span><span><a href="?view=contact#repairs">Free for life, in the atelier</a></span></li>
-            </ul>
-            <a class="link" href="?view=journal&amp;entry=wool">Read about our wool <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <figure class="frame tall">
-            <img src="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
-                 srcset="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
-                 sizes="(max-width: 900px) 50vw, 30vw"
-                 width="600" height="800" alt="Folds of camel and undyed merino cloth catching soft window light" loading="lazy" data-fallback="assets/editorial-1.svg">
+        <div class="hero-media rise">
+          <figure class="frame">
+            <picture>
+              <!-- ≤900px the hero frame is 5:4, so ask Unsplash for a landscape crop centred on the stack -->
+              <source media="(max-width: 900px)" sizes="100vw"
+                      srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=640&amp;h=512&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=960&amp;h=768&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.55&amp;fp-z=1&amp;w=1400&amp;h=1120&amp;q=80 1400w">
+              <img src="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80"
+                   srcset="https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=640&amp;h=800&amp;q=80 640w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=960&amp;h=1200&amp;q=80 960w, https://images.unsplash.com/photo-1646270968349-dafd9f758e93?auto=format&amp;fit=crop&amp;w=1400&amp;h=1750&amp;q=80 1400w"
+                   sizes="40vw"
+                   width="800" height="1000" alt="Folded knits in camel, clay and cream stacked on a bone-coloured table" fetchpriority="high" data-fallback="./assets/hero.svg">
+            </picture>
           </figure>
-          <figure class="frame short">
-            <img src="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
-                 srcset="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
-                 sizes="(max-width: 900px) 50vw, 30vw"
-                 width="600" height="800" alt="Hands hand-stitching a cream cotton garment in the atelier" loading="lazy" data-fallback="assets/editorial-2.svg">
-          </figure>
-        </div>
-      </section>
-
-      <section class="wrap section" aria-labelledby="news-title">
-        <div class="newsletter-grid">
-          <div class="newsletter-copy">
-            <p class="eyebrow">Newsletter</p>
-            <h2 class="h2" id="news-title">Notes from the atelier</h2>
-            <p class="lede">One letter a month: what we're making, who we're making it with, and early access to each edition. No noise.</p>
-          </div>
-          <form class="field" id="newsletter" novalidate data-newsletter>
-            <label for="email">Email address</label>
-            <div class="input-row">
-              <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-hint email-msg" required>
-              <button class="btn" type="submit">Subscribe</button>
-            </div>
-            <p class="hint" id="email-hint">We write once a month. Unsubscribe any time.</p>
-            <p class="msg" id="email-msg" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========== COLLECTION ========== -->
-    <div data-view="collection" hidden>
-      <div class="wrap">
-        <div class="collection-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span data-crumb>New In</span></nav>
-          <h1 class="display" data-collection-title style="font-size:var(--text-2xl)">New In</h1>
-          <p class="lede" data-collection-lede>Edition 04 — everything from the winter run.</p>
-        </div>
-
-        <div class="bag-notice collection-notice" role="status" data-collection-notice hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <div><strong>We couldn't find that piece.</strong><span>It may have sold through, or the link is from an earlier edition. Here is everything from the current run — or <a href="?view=contact&amp;topic=order#contact-form">write to us</a> and we'll track it down.</span></div>
-        </div>
-
-        <div class="toolbar">
-          <div class="left">
-            <button class="btn btn-quiet filter-toggle" type="button" data-action="toggle-filters" aria-expanded="false" aria-controls="filters">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
-              Filters
-            </button>
-            <div class="chips" data-chips aria-label="Applied filters"></div>
-          </div>
-          <p class="count-label" data-count aria-live="polite"></p>
-        </div>
-
-        <div class="collection-body" data-collection-body>
-          <aside class="filters" id="filters" hidden aria-label="Filters">
-            <div class="filter-group">
-              <fieldset>
-                <legend>Material</legend>
-                <label class="check"><input type="checkbox" name="material" value="wool"> Wool <span class="n" data-n="material:wool"></span></label>
-                <label class="check"><input type="checkbox" name="material" value="silk"> Silk <span class="n" data-n="material:silk"></span></label>
-                <label class="check"><input type="checkbox" name="material" value="cotton"> Cotton <span class="n" data-n="material:cotton"></span></label>
-                <label class="check"><input type="checkbox" name="material" value="linen"> Linen <span class="n" data-n="material:linen"></span></label>
-                <label class="check"><input type="checkbox" name="material" value="leather"> Leather <span class="n" data-n="material:leather"></span></label>
-              </fieldset>
-            </div>
-            <div class="filter-group">
-              <fieldset>
-                <legend>Category</legend>
-                <label class="check"><input type="checkbox" name="category" value="clothing"> Clothing <span class="n" data-n="category:clothing"></span></label>
-                <label class="check"><input type="checkbox" name="category" value="objects"> Objects <span class="n" data-n="category:objects"></span></label>
-              </fieldset>
-            </div>
-            <div class="filter-group" style="border:0;padding:0">
-              <fieldset>
-                <legend>Colour</legend>
-                <label class="check"><input type="checkbox" name="colour" value="camel"> Camel <span class="n" data-n="colour:camel"></span></label>
-                <label class="check"><input type="checkbox" name="colour" value="clay"> Clay <span class="n" data-n="colour:clay"></span></label>
-                <label class="check"><input type="checkbox" name="colour" value="olive"> Olive <span class="n" data-n="colour:olive"></span></label>
-                <label class="check"><input type="checkbox" name="colour" value="bone"> Bone <span class="n" data-n="colour:bone"></span></label>
-                <label class="check"><input type="checkbox" name="colour" value="ink"> Ink <span class="n" data-n="colour:ink"></span></label>
-              </fieldset>
-            </div>
-          </aside>
-          <ul class="grid" data-collection-grid aria-live="polite"></ul>
+          <figcaption class="hero-caption">Alba coat · Sol knit · Berlin, Nov.</figcaption>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ========== JOURNAL ========== -->
-    <div data-view="journal" hidden>
-      <div class="wrap">
-        <div data-journal-list>
-          <div class="page-head">
-            <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Journal</span></nav>
-            <p class="eyebrow">Notes from the atelier</p>
-            <h1 class="display" style="font-size:var(--text-2xl)">Journal</h1>
-            <p class="lede">Where the cloth comes from, who sews it, and what comes back for mending. A few notes each edition — nothing more.</p>
-          </div>
-          <ul class="journal-grid" data-journal-index></ul>
-          <div class="cta-band">
-            <div class="stack">
-              <h2 class="h3">Get the next note by email.</h2>
-              <p class="muted small">One letter a month, with early access to each edition.</p>
-            </div>
-            <a class="btn btn-ghost" href="./#newsletter">Subscribe</a>
-          </div>
+    <section class="wrap section" aria-labelledby="edit-title" style="padding-top:0">
+      <div class="section-head">
+        <div class="stack">
+          <p class="eyebrow">The winter edit</p>
+          <h2 class="h2" id="edit-title">Four pieces, one season.</h2>
         </div>
-        <article class="article" data-journal-entry hidden></article>
+        <a class="link" href="./collection/">View all pieces <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-    </div>
+      <ul class="grid" data-products="home"></ul>
+    </section>
 
-    <!-- ========== ABOUT ========== -->
-    <div data-view="about" hidden>
-      <div class="wrap">
-        <div class="page-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
-          <p class="eyebrow">About the atelier</p>
-          <h1 class="display" style="font-size:var(--text-2xl)">Fewer things, made properly.</h1>
-          <p class="lede">Aster &amp; Vale is a two-room atelier on Linienstraße in Berlin. We design every piece here, cut it in runs of forty to sixty, and make it with workshops we can visit.</p>
-        </div>
-
-        <section class="section split" aria-labelledby="story-title" style="padding-top:0">
-          <div class="prose">
-            <h2 class="h2" id="story-title">Started with one coat.</h2>
-            <p>We opened in 2019 with a single pattern — the coat that became the Alba — and a tailor who agreed to make twelve of them. People wore those coats hard, brought them back for a new lining, and asked what was next. Everything since has followed the same shape: one idea, a small run, and the promise to keep it in use.</p>
-            <p>We still work from the same two rooms. The front is the shop, open Thursday to Saturday. The back is where we draft, sample and repair. If you visit, you will probably see both.</p>
-            <p>Nothing here is made to be replaced. When a piece needs mending, we mend it; when a fibre doesn't earn its place, we drop it. That is the whole method.</p>
-            <a class="link" href="?view=collection">Shop the winter edit <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <figure class="frame tall">
-            <img src="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
-                 srcset="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
-                 sizes="(max-width: 900px) 100vw, 45vw"
-                 width="600" height="800" alt="Hands hand-stitching a cream cotton garment in the atelier" loading="lazy" data-fallback="assets/editorial-2.svg">
-          </figure>
-        </section>
-      </div>
-
-      <section class="editorial section" aria-labelledby="how-title">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stack">
-              <p class="eyebrow">How we work</p>
-              <h2 class="h2" id="how-title">Four rules we don't bend.</h2>
-            </div>
-          </div>
-          <ol class="principles">
-            <li><span class="eyebrow">01</span><h3 class="h3">Natural fibres only</h3><p class="muted">Merino, lambswool, linen, cotton, mulberry silk and vegetable-tanned leather. No blends, no plastics, nothing that can't be mended or composted.</p></li>
-            <li><span class="eyebrow">02</span><h3 class="h3">Runs of forty to sixty</h3><p class="muted">Each edition is cut once. When a size is gone, it's gone until the next edition — we don't reorder to chase demand.</p></li>
-            <li><span class="eyebrow">03</span><h3 class="h3">Made where we can visit</h3><p class="muted">Every workshop is a train ride away. We see the rooms, meet the people and pay on delivery, not on net-ninety terms.</p></li>
-            <li><span class="eyebrow">04</span><h3 class="h3">Repaired for life</h3><p class="muted">Bring any piece back, in any state, and we'll put it right in the atelier for free. <a class="link" style="min-height:0;padding:0" href="?view=contact#repairs">How repairs work <span class="arrow" aria-hidden="true">→</span></a></p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="wrap section" aria-labelledby="makers-title">
-        <div class="split">
-          <div class="stack">
-            <p class="eyebrow">The makers</p>
-            <h2 class="h2" id="makers-title">Five workshops, one edition.</h2>
-            <p class="lede" style="margin-top:var(--s-3)">We name every mill and workshop because we're proud of them, and because you should know who made what you wear.</p>
-          </div>
+    <section class="editorial section" id="materials" aria-labelledby="materials-title">
+      <div class="wrap editorial-grid">
+        <div class="editorial-copy">
+          <p class="eyebrow">Journal · Materials</p>
+          <h2 class="h2" id="materials-title">Considered layers, limited runs.</h2>
+          <p class="lede">We cut each edition in runs of forty to sixty. Merino from a Tyrolean mill, undyed linen from Normandy, leather from a tannery outside Florence that still works by hand. Nothing is made to be replaced.</p>
           <ul class="facts">
-            <li><span>Berlin, Germany</span><span>Our atelier — knits, silk, linen and repairs</span></li>
-            <li><span>Łódź, Poland</span><span>Cut-and-sew tailoring for coats and shirts</span></li>
-            <li><span>Tyrol, Austria</span><span>Merino mill, spinning since 1931</span></li>
-            <li><span>Normandy, France</span><span>Undyed heavy linen, woven to order</span></li>
-            <li><span>Florence, Italy</span><span>Family tannery, vegetable-tanned by hand</span></li>
+            <li><span>Fibres</span><span>Merino, lambswool, linen, mulberry silk</span></li>
+            <li><span>Made in</span><span>Berlin · Łódź · Florence</span></li>
+            <li><span>Run size</span><span>40–60 pieces per style</span></li>
+            <li><span>Repairs</span><span><a href="./contact/#repairs">Free for life, in the atelier</a></span></li>
           </ul>
+          <a class="link" href="./journal/wool/">Read about our wool <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-
-        <div class="cta-band">
-          <div class="stack">
-            <h2 class="h3">Come and see the pieces.</h2>
-            <p class="muted small">Linienstraße 142, 10115 Berlin · Thu–Sat, 12–19h</p>
-          </div>
-          <div class="hero-ctas" style="margin:0">
-            <a class="btn" href="?view=contact#visit">Plan a visit</a>
-            <a class="btn btn-ghost" href="?view=collection">Shop the edition</a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========== CONTACT ========== -->
-    <div data-view="contact" hidden>
-      <div class="wrap">
-        <div class="page-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
-          <h1 class="display" style="font-size:var(--text-2xl)">Contact</h1>
-          <p class="lede">Write, call, or come by the atelier. We reply within two working days — faster on Thursdays to Saturdays, when the shop is open.</p>
-        </div>
-
-        <section class="section split" aria-labelledby="reach-title" style="padding-top:0">
-          <div class="stack" id="visit">
-            <p class="eyebrow">Reach us</p>
-            <h2 class="h2" id="reach-title">The atelier</h2>
-            <ul class="facts" style="margin-top:var(--s-4)">
-              <li><span>Email</span><span><a href="mailto:hello@asterandvale.de">hello@asterandvale.de</a></span></li>
-              <li><span>Telephone</span><span><a href="tel:+493012345678">+49 30 1234 5678</a></span></li>
-              <li><span>Atelier</span><span>Linienstraße 142, 10115 Berlin</span></li>
-              <li><span>Open</span><span>Thursday to Saturday, 12–19h</span></li>
-            </ul>
-            <p class="muted small" style="margin-top:var(--s-3)">No appointment needed for the shop. For a fitting or a repair, write first so we can set time aside.</p>
-          </div>
-
-          <div class="stack" id="contact-form">
-            <p class="eyebrow">Send a note</p>
-            <h2 class="h2">We read everything.</h2>
-            <form class="contact-form" novalidate data-contact style="margin-top:var(--s-4)">
-              <div class="form-row">
-                <div class="field">
-                  <label for="c-name">Name</label>
-                  <input class="input" id="c-name" name="name" type="text" autocomplete="name" aria-describedby="c-name-msg" required>
-                  <p class="msg" id="c-name-msg" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label for="c-email">Email address</label>
-                  <input class="input" id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="c-email-msg" required>
-                  <p class="msg" id="c-email-msg" aria-live="polite"></p>
-                </div>
-              </div>
-              <div class="field">
-                <label for="c-topic">Topic</label>
-                <select class="input" id="c-topic" name="topic">
-                  <option value="order">An order</option>
-                  <option value="repairs">Repairs</option>
-                  <option value="sizing">Sizing and fit</option>
-                  <option value="visit">Visiting the atelier</option>
-                  <option value="other">Something else</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="c-message">Message</label>
-                <textarea class="input" id="c-message" name="message" rows="5" aria-describedby="c-message-msg" required></textarea>
-                <p class="msg" id="c-message-msg" aria-live="polite"></p>
-              </div>
-              <div class="form-actions">
-                <button class="btn" type="submit">Send</button>
-                <p class="hint">We reply within two working days.</p>
-              </div>
-            </form>
-            <div class="success-card rise" role="status" tabindex="-1" data-contact-success hidden style="margin-top:var(--s-4)">
-              <p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg> Thank you — we've got it.</p>
-              <p class="muted">Expect a reply within two working days. If it's about a repair, we'll tell you when to bring the piece in or where to send it.</p>
-              <a class="link" href="?view=collection">Browse the edition <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </section>
+        <figure class="frame tall">
+          <img src="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
+               srcset="https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1634120455427-d4db69777fdc?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
+               sizes="(max-width: 900px) 50vw, 30vw"
+               width="600" height="800" alt="Folds of camel and undyed merino cloth catching soft window light" loading="lazy" data-fallback="./assets/editorial-1.svg">
+        </figure>
+        <figure class="frame short">
+          <img src="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80"
+               srcset="https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=480&amp;h=640&amp;q=80 480w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=720&amp;h=960&amp;q=80 720w, https://images.unsplash.com/photo-1737337677995-25114f88ac5e?auto=format&amp;fit=crop&amp;w=1080&amp;h=1440&amp;q=80 1080w"
+               sizes="(max-width: 900px) 50vw, 30vw"
+               width="600" height="800" alt="Hands hand-stitching a cream cotton garment in the atelier" loading="lazy" data-fallback="./assets/editorial-2.svg">
+        </figure>
       </div>
+    </section>
 
-      <section class="editorial section" aria-labelledby="help-title">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stack">
-              <p class="eyebrow">Good to know</p>
-              <h2 class="h2" id="help-title">Before you write.</h2>
-            </div>
+    <section class="wrap section" aria-labelledby="news-title">
+      <div class="newsletter-grid">
+        <div class="newsletter-copy">
+          <p class="eyebrow">Newsletter</p>
+          <h2 class="h2" id="news-title">Notes from the atelier</h2>
+          <p class="lede">One letter a month: what we're making, who we're making it with, and early access to each edition. No noise.</p>
+        </div>
+        <form class="field" id="newsletter" novalidate data-newsletter>
+          <label for="email">Email address</label>
+          <div class="input-row">
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-hint email-msg" required>
+            <button class="btn" type="submit">Subscribe</button>
           </div>
-          <div class="help-grid">
-            <article id="delivery" aria-labelledby="delivery-title">
-              <h3 class="h3" id="delivery-title">Delivery &amp; returns</h3>
-              <p class="muted">Every piece ships from Berlin within 2–4 working days. EU delivery is €8, complimentary over €150. Outside the EU, write to us first and we'll quote the carrier's rate.</p>
-              <p class="muted">Returns are welcome within 30 days, unworn and with the ticket attached. Email us for a label; we refund within five days of the piece arriving back.</p>
-            </article>
-            <article id="repairs" aria-labelledby="repairs-title">
-              <h3 class="h3" id="repairs-title">Repairs</h3>
-              <p class="muted">Anything we made, we repair — for life, for free, in the atelier. Worn cuffs, pulled knits, lost buttons, a lining that has given up.</p>
-              <p class="muted">Bring the piece in on a Thursday, Friday or Saturday, or post it to us. Either way, write first so we know it's coming. Most repairs are back with you in two to three weeks.</p>
-              <a class="link" href="?view=contact&amp;topic=repairs#contact-form">Write to us about a repair <span class="arrow" aria-hidden="true">→</span></a>
-            </article>
-            <article id="sizing" aria-labelledby="sizing-title">
-              <h3 class="h3" id="sizing-title">Sizing &amp; fit</h3>
-              <p class="muted">Clothing comes in XS to L and is cut generously; most people take their usual size. Objects are one size. When a size sells out it stays out — each edition is cut once.</p>
-              <ul class="facts">
-                <li><span>XS</span><span>Chest 84 · Waist 66 cm</span></li>
-                <li><span>S</span><span>Chest 90 · Waist 72 cm</span></li>
-                <li><span>M</span><span>Chest 96 · Waist 78 cm</span></li>
-                <li><span>L</span><span>Chest 102 · Waist 84 cm</span></li>
-              </ul>
-              <a class="link" href="?view=contact&amp;topic=sizing#contact-form">Not sure? Ask us about fit <span class="arrow" aria-hidden="true">→</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========== LEGAL (imprint · privacy · terms) ========== -->
-    <div data-view="legal" hidden>
-      <div class="wrap">
-        <div class="page-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Legal</span></nav>
-          <h1 class="display" style="font-size:var(--text-2xl)">Imprint, privacy &amp; terms</h1>
-          <p class="lede">The small print, kept short. Questions about any of it — <a href="?view=contact&amp;topic=other#contact-form">write to us</a>.</p>
-          <nav class="legal-nav" aria-label="On this page">
-            <a href="#imprint">Imprint</a><a href="#privacy">Privacy</a><a href="#terms">Terms of sale</a>
-          </nav>
-        </div>
-
-        <div class="legal">
-          <section class="prose" id="imprint" aria-labelledby="imprint-title">
-            <h2 class="h2" id="imprint-title">Imprint</h2>
-            <ul class="facts">
-              <li><span>Company</span><span>Aster &amp; Vale GmbH</span></li>
-              <li><span>Address</span><span>Linienstraße 142, 10115 Berlin, Germany</span></li>
-              <li><span>Managing directors</span><span>Lena Aster, Jonas Vale</span></li>
-              <li><span>Register</span><span>Amtsgericht Charlottenburg, HRB 214 870 B</span></li>
-              <li><span>VAT ID</span><span>DE 318 455 902</span></li>
-              <li><span>Contact</span><span><a href="mailto:hello@asterandvale.de">hello@asterandvale.de</a> · <a href="tel:+493012345678">+49 30 1234 5678</a></span></li>
-            </ul>
-            <p class="muted small">Information according to § 5 TMG. Responsible for content under § 18 (2) MStV: Lena Aster, at the address above.</p>
-          </section>
-
-          <section class="prose" id="privacy" aria-labelledby="privacy-title">
-            <h2 class="h2" id="privacy-title">Privacy</h2>
-            <p>We collect only what an order or a reply needs: your name, address, email and what you bought or asked. We keep it as long as tax law requires, then delete it. We never sell it or hand it on for advertising.</p>
-            <p>This site sets no tracking cookies. Your bag is kept in your browser's session storage and disappears when you close the tab. Product photographs load from Unsplash, which receives your IP address when they do.</p>
-            <p>The newsletter is double opt-in; every letter carries an unsubscribe link. You can ask at any time what we hold about you, have it corrected, or have it deleted — <a href="?view=contact&amp;topic=other#contact-form">write to us</a>.</p>
-          </section>
-
-          <section class="prose" id="terms" aria-labelledby="terms-title">
-            <h2 class="h2" id="terms-title">Terms of sale</h2>
-            <p>Prices include German VAT. A contract is formed when we confirm your order by email; we may decline an order if a size has sold through between your order and our confirmation.</p>
-            <p>EU delivery is €8, complimentary over €150; see <a href="?view=contact#delivery">Delivery &amp; returns</a>. As a consumer in the EU you may withdraw from the purchase within 14 days of receipt without giving a reason; we extend this to 30 days for unworn pieces with the ticket attached. Return postage is at your cost unless the piece is faulty.</p>
-            <p>Every piece carries the statutory two-year warranty — and our own promise: <a href="?view=contact#repairs">repairs for life, in the atelier</a>. German law applies; the EU online dispute resolution platform is at <a href="https://ec.europa.eu/consumers/odr" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
-          </section>
-        </div>
+          <p class="hint" id="email-hint">We write once a month. Unsubscribe any time.</p>
+          <p class="msg" id="email-msg" aria-live="polite"></p>
+        </form>
       </div>
-    </div>
+    </section>
+
+  <!-- State-link registry: every stable, directly loadable UI state as a real link so crawlers and
+       canvas tools can discover them. Visually hidden and removed from the accessibility tree;
+       it changes nothing in the visible design. Keep in sync with README.md → "State URLs". -->
+  <nav class="state-registry" id="state-registry" aria-hidden="true" data-state-registry>
+    <ul>
+      <li><a href="./collection/" tabindex="-1">Collection · New In</a></li>
+      <li><a href="./collection/?category=clothing" tabindex="-1">Collection · Clothing</a></li>
+      <li><a href="./collection/?category=objects" tabindex="-1">Collection · Objects</a></li>
+      <li><a href="./collection/?filters=open" tabindex="-1">Collection · filters open</a></li>
+      <li><a href="./collection/?filters=open&amp;material=wool" tabindex="-1">Collection · filters open and applied (wool)</a></li>
+      <li><a href="./collection/?filters=open&amp;material=silk&amp;category=objects" tabindex="-1">Collection · no matches</a></li>
+      <li><a href="./collection/?notice=not-found" tabindex="-1">Collection · piece not found (stale product link)</a></li>
+      <li><a href="./journal/" tabindex="-1">Journal · index</a></li>
+      <li><a href="./journal/wool/" tabindex="-1">Journal · Where the merino comes from</a></li>
+      <li><a href="./journal/lodz/" tabindex="-1">Journal · A day at the Łódź workshop</a></li>
+      <li><a href="./journal/repairs/" tabindex="-1">Journal · Repair day</a></li>
+      <li><a href="./about/" tabindex="-1">About</a></li>
+      <li><a href="./contact/" tabindex="-1">Contact</a></li>
+      <li><a href="./contact/#delivery" tabindex="-1">Contact · Delivery &amp; returns</a></li>
+      <li><a href="./contact/#repairs" tabindex="-1">Contact · Repairs</a></li>
+      <li><a href="./contact/#sizing" tabindex="-1">Contact · Sizing &amp; fit</a></li>
+      <li><a href="./contact/?contact=invalid" tabindex="-1">Contact · form invalid</a></li>
+      <li><a href="./contact/?contact=success" tabindex="-1">Contact · form sent</a></li>
+      <li><a href="./contact/?topic=repairs#contact-form" tabindex="-1">Contact · topic preselected (repairs)</a></li>
+      <li><a href="./legal/" tabindex="-1">Legal · imprint, privacy, terms</a></li>
+      <li><a href="?quickview=alba-wool-coat" tabindex="-1">Quick view · size required</a></li>
+      <li><a href="?quickview=alba-wool-coat&amp;size=M" tabindex="-1">Quick view · size M selected</a></li>
+      <li><a href="?quickview=alba-wool-coat&amp;size=XS" tabindex="-1">Quick view · size sold out</a></li>
+      <li><a href="?quickview=alba-wool-coat&amp;guide=open" tabindex="-1">Quick view · size guide open</a></li>
+      <li><a href="?bag=added&amp;item=alba-wool-coat&amp;size=M" tabindex="-1">Bag · added to bag success</a></li>
+      <li><a href="?bag=added&amp;item=vale-leather-bag" tabindex="-1">Bag · added (one-size piece)</a></li>
+      <li><a href="?bag=open" tabindex="-1">Bag · drawer</a></li>
+      <li><a href="?bag=checkout" tabindex="-1">Bag · checkout step (simulated payment)</a></li>
+      <li><a href="?bag=confirmed" tabindex="-1">Bag · order confirmation</a></li>
+      <li><a href="?search=" tabindex="-1">Search · empty</a></li>
+      <li><a href="?search=wool" tabindex="-1">Search · results for wool</a></li>
+      <li><a href="?search=returns" tabindex="-1">Search · help result (returns)</a></li>
+      <li><a href="?search=denim" tabindex="-1">Search · no results for denim</a></li>
+      <li><a href="?newsletter=focus" tabindex="-1">Newsletter · focused</a></li>
+      <li><a href="?newsletter=invalid" tabindex="-1">Newsletter · invalid email</a></li>
+      <li><a href="?newsletter=success" tabindex="-1">Newsletter · success</a></li>
+      <li><a href="?menu=open" tabindex="-1">Mobile · menu open</a></li>
+    </ul>
+  </nav>
   </main>
 
   <footer class="footer">
@@ -449,23 +189,23 @@
         </div>
         <div>
           <h4>Shop</h4>
-          <ul><li><a href="?view=collection">New In</a></li><li><a href="?view=collection&category=clothing">Clothing</a></li><li><a href="?view=collection&category=objects">Objects</a></li></ul>
+          <ul><li><a href="./collection/">New In</a></li><li><a href="./collection/?category=clothing">Clothing</a></li><li><a href="./collection/?category=objects">Objects</a></li></ul>
         </div>
         <div>
           <h4>Atelier</h4>
-          <ul><li><a href="?view=about">About</a></li><li><a href="?view=journal">Journal</a></li><li><a href="#materials">Materials</a></li><li><a href="#newsletter">Newsletter</a></li></ul>
+          <ul><li><a href="./about/">About</a></li><li><a href="./journal/">Journal</a></li><li><a href="./#materials">Materials</a></li><li><a href="./#newsletter">Newsletter</a></li></ul>
         </div>
         <div>
           <h4>Help</h4>
-          <ul><li><a href="?view=contact#delivery">Delivery &amp; returns</a></li><li><a href="?view=contact#repairs">Repairs</a></li><li><a href="?view=contact">Contact</a></li></ul>
+          <ul><li><a href="./contact/#delivery">Delivery &amp; returns</a></li><li><a href="./contact/#repairs">Repairs</a></li><li><a href="./contact/">Contact</a></li></ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2024 Aster &amp; Vale GmbH</span>
         <nav class="footer-legal" aria-label="Legal">
-          <a href="?view=legal#imprint">Imprint</a>
-          <a href="?view=legal#privacy">Privacy</a>
-          <a href="?view=legal#terms">Terms</a>
+          <a href="./legal/#imprint">Imprint</a>
+          <a href="./legal/#privacy">Privacy</a>
+          <a href="./legal/#terms">Terms</a>
         </nav>
         <span>Made slowly. Worn often.</span>
       </div>
@@ -473,159 +213,6 @@
     </div>
   </footer>
 
-  <!-- State-link registry: every stable, directly loadable UI state as a real link so crawlers and
-       canvas tools can discover them. Visually hidden and removed from the accessibility tree;
-       it changes nothing in the visible design. Keep in sync with README.md → "State URLs". -->
-  <nav class="state-registry" id="state-registry" aria-hidden="true" data-state-registry>
-    <ul>
-      <li><a href="?view=collection" tabindex="-1">Collection · New In</a></li>
-      <li><a href="?view=collection&category=clothing" tabindex="-1">Collection · Clothing</a></li>
-      <li><a href="?view=collection&category=objects" tabindex="-1">Collection · Objects</a></li>
-      <li><a href="?view=collection&filters=open" tabindex="-1">Collection · filters open</a></li>
-      <li><a href="?view=collection&filters=open&material=wool" tabindex="-1">Collection · filters open and applied (wool)</a></li>
-      <li><a href="?view=collection&filters=open&material=silk&category=objects" tabindex="-1">Collection · no matches</a></li>
-      <li><a href="?view=about" tabindex="-1">About</a></li>
-      <li><a href="?view=contact" tabindex="-1">Contact</a></li>
-      <li><a href="?view=contact#delivery" tabindex="-1">Contact · Delivery &amp; returns</a></li>
-      <li><a href="?view=contact#repairs" tabindex="-1">Contact · Repairs</a></li>
-      <li><a href="?view=contact#sizing" tabindex="-1">Contact · Sizing &amp; fit</a></li>
-      <li><a href="?view=contact&contact=invalid" tabindex="-1">Contact · form invalid</a></li>
-      <li><a href="?view=contact&contact=success" tabindex="-1">Contact · form sent</a></li>
-      <li><a href="?view=contact&topic=repairs#contact-form" tabindex="-1">Contact · topic preselected (repairs)</a></li>
-      <li><a href="?view=legal" tabindex="-1">Legal · imprint, privacy, terms</a></li>
-      <li><a href="?view=journal" tabindex="-1">Journal · index</a></li>
-      <li><a href="?view=journal&entry=wool" tabindex="-1">Journal · entry (wool)</a></li>
-      <li><a href="?bag=confirmed" tabindex="-1">Bag · order confirmation</a></li>
-      <li><a href="?view=collection&notice=not-found" tabindex="-1">Collection · piece not found (stale product link)</a></li>
-      <li><a href="?quickview=alba-wool-coat&size=XS" tabindex="-1">Quick view · size sold out</a></li>
-      <li><a href="?search=returns" tabindex="-1">Search · help result (returns)</a></li>
-      <li><a href="?quickview=alba-wool-coat" tabindex="-1">Quick view · size required</a></li>
-      <li><a href="?quickview=alba-wool-coat&size=M" tabindex="-1">Quick view · size M selected</a></li>
-      <li><a href="?quickview=alba-wool-coat&guide=open" tabindex="-1">Quick view · size guide open</a></li>
-      <li><a href="?bag=added&item=alba-wool-coat&size=M" tabindex="-1">Bag · added to bag success</a></li>
-      <li><a href="?bag=added&item=vale-leather-bag" tabindex="-1">Bag · added (one-size piece)</a></li>
-      <li><a href="?bag=open" tabindex="-1">Bag · drawer</a></li>
-      <li><a href="?bag=checkout" tabindex="-1">Bag · checkout step (prototype placeholder)</a></li>
-      <li><a href="?search=" tabindex="-1">Search · empty</a></li>
-      <li><a href="?search=wool" tabindex="-1">Search · results for wool</a></li>
-      <li><a href="?search=denim" tabindex="-1">Search · no results for denim</a></li>
-      <li><a href="?newsletter=focus" tabindex="-1">Newsletter · focused</a></li>
-      <li><a href="?newsletter=invalid" tabindex="-1">Newsletter · invalid email</a></li>
-      <li><a href="?newsletter=success" tabindex="-1">Newsletter · success</a></li>
-      <li><a href="?menu=open" tabindex="-1">Mobile · menu open</a></li>
-    </ul>
-  </nav>
-
-  <!-- ========== MOBILE MENU ========== -->
-  <dialog class="drawer menu" id="menu" aria-labelledby="menu-title" data-dialog="menu">
-    <div class="dialog-head">
-      <span class="brand" id="menu-title">Aster <span class="amp">&amp;</span> Vale</span>
-      <button class="close-btn" type="button" data-action="close" aria-label="Close menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <nav class="drawer-body" aria-label="Mobile">
-      <ul class="menu-list">
-        <li><a href="?view=collection">New In <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-        <li><a href="?view=collection&category=clothing">Clothing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-        <li><a href="?view=collection&category=objects">Objects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-        <li><a href="?view=journal">Journal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-        <li><a href="?view=about">About <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
-      </ul>
-      <div class="menu-sub">
-        <a href="?search=">Search</a>
-        <a href="?bag=open">Bag</a>
-        <a href="?view=contact#delivery">Delivery &amp; returns</a>
-        <a href="?view=contact#repairs">Repairs</a>
-        <a href="?view=contact">Contact</a>
-      </div>
-    </nav>
-    <div class="drawer-foot">
-      <p class="eyebrow">Edition 04 · Winter</p>
-      <p class="muted small">Complimentary EU delivery over €150.</p>
-    </div>
-  </dialog>
-
-  <!-- ========== SEARCH ========== -->
-  <dialog class="search" id="search" aria-labelledby="search-title" data-dialog="search">
-    <h2 class="sr-only" id="search-title">Search</h2>
-    <form class="search-bar" role="search" data-search-form>
-      <div class="wrap">
-        <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
-        <label class="sr-only" for="search-input">Search pieces and materials</label>
-        <input class="search-input" id="search-input" type="search" name="q" placeholder="Search pieces, materials…" autocomplete="off" spellcheck="false" aria-describedby="search-status">
-        <button class="close-btn" type="button" data-action="close" aria-label="Close search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-    </form>
-    <div class="search-results">
-      <div class="wrap">
-        <p class="search-status" id="search-status" aria-live="polite" data-search-status></p>
-        <div data-search-body></div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ========== QUICK VIEW ========== -->
-  <dialog class="quickview" id="quickview" aria-labelledby="qv-name" data-dialog="quickview">
-    <div class="qv-media"></div>
-    <div class="qv-body">
-      <div class="dialog-head">
-        <p class="eyebrow" data-qv-eyebrow>Quick view</p>
-        <button class="close-btn" type="button" data-action="close" aria-label="Close quick view">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div class="qv-content">
-        <div class="qv-title">
-          <h2 class="h2" id="qv-name" data-qv-name></h2>
-          <p class="price" data-qv-price></p>
-        </div>
-        <p class="qv-desc" data-qv-desc></p>
-        <div class="sizes" role="group" aria-labelledby="sizes-label">
-          <div class="sizes-head">
-            <span id="sizes-label" class="small" style="font-weight:500">Size <span class="muted" data-qv-size-label></span></span>
-          </div>
-          <div class="pills" data-qv-sizes></div>
-          <details class="size-guide" data-qv-guide>
-            <summary>Size guide</summary>
-            <ul class="facts">
-              <li><span>XS</span><span>Chest 84 · Waist 66 cm</span></li>
-              <li><span>S</span><span>Chest 90 · Waist 72 cm</span></li>
-              <li><span>M</span><span>Chest 96 · Waist 78 cm</span></li>
-              <li><span>L</span><span>Chest 102 · Waist 84 cm</span></li>
-            </ul>
-            <p class="muted small">Cut generously — most people take their usual size.</p>
-          </details>
-        </div>
-        <div class="qv-actions">
-          <button class="btn btn-block" type="button" data-action="add-to-bag" disabled aria-describedby="qv-note">Add to bag</button>
-          <p class="qv-note" id="qv-note" data-qv-note aria-live="polite"></p>
-        </div>
-        <dl class="qv-details" data-qv-details></dl>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ========== BAG ========== -->
-  <dialog class="drawer" id="bag" aria-labelledby="bag-title" data-dialog="bag">
-    <div class="dialog-head">
-      <h2 class="h3" id="bag-title" tabindex="-1"><span data-bag-title-text>Your bag</span> <span class="muted small" data-bag-title-count></span></h2>
-      <button class="close-btn" type="button" data-action="close" aria-label="Close bag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="drawer-body">
-      <div class="bag-success" data-bag-success hidden role="status">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
-        <div><strong>Added to your bag</strong><span data-bag-success-text></span></div>
-      </div>
-      <div data-bag-lines></div>
-    </div>
-    <div class="drawer-foot" data-bag-foot hidden></div>
-  </dialog>
-
-  <script src="js/app.js" defer></script>
+  <script src="./js/app.js" defer></script>
 </body>
 </html>

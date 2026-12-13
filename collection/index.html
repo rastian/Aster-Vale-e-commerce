@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New In — Aster &amp; Vale</title>
+  <meta name="description" content="Edition 04 — everything from the winter run. Clothing and objects in wool, silk, cotton, linen and leather.">
+  <meta name="theme-color" content="#FFFCF6">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="collection">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <p class="announce" role="status"><a href="../contact/#delivery">Complimentary EU delivery over €150 <span class="arrow" aria-hidden="true">→</span></a></p>
+
+  <header class="header">
+    <nav class="wrap nav" aria-label="Primary">
+      <button class="icon-btn menu-btn" type="button" data-action="open-menu" aria-haspopup="dialog" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="sr-only">Open menu</span>
+      </button>
+
+      <a class="brand" href="../" aria-label="Aster &amp; Vale — home">Aster <span class="amp">&amp;</span> Vale</a>
+
+      <ul class="nav-links">
+        <li><a href="../collection/" data-route="collection">New In</a></li>
+        <li><a href="../collection/?category=clothing" data-route="collection" data-match="category=clothing">Clothing</a></li>
+        <li><a href="../collection/?category=objects" data-route="collection" data-match="category=objects">Objects</a></li>
+        <li><a href="../journal/" data-route="journal">Journal</a></li>
+        <li><a href="../about/" data-route="about">About</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button class="icon-btn" type="button" data-action="open-search" aria-haspopup="dialog" aria-controls="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+          <span class="label">Search</span><span class="sr-only">, opens dialog</span>
+        </button>
+        <button class="icon-btn" type="button" data-action="open-bag" aria-haspopup="dialog" aria-controls="bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="label">Bag</span><span class="count" data-bag-count aria-hidden="true"></span>
+          <span class="sr-only" data-bag-count-sr>, empty</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="wrap">
+      <div class="collection-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span data-crumb>New In</span></nav>
+        <h1 class="display" data-collection-title style="font-size:var(--text-2xl)">New In</h1>
+        <p class="lede" data-collection-lede>Edition 04 — everything from the winter run.</p>
+      </div>
+
+      <div class="bag-notice collection-notice" role="status" data-collection-notice hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div><strong>We couldn't find that piece.</strong><span>It may have sold through, or the link is from an earlier edition. Here is everything from the current run — or <a href="../contact/?topic=order#contact-form">write to us</a> and we'll track it down.</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn btn-quiet filter-toggle" type="button" data-action="toggle-filters" aria-expanded="false" aria-controls="filters">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            Filters
+          </button>
+          <div class="chips" data-chips aria-label="Applied filters"></div>
+        </div>
+        <p class="count-label" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="collection-body" data-collection-body>
+        <aside class="filters" id="filters" hidden aria-label="Filters">
+          <div class="filter-group">
+            <fieldset>
+              <legend>Material</legend>
+              <label class="check"><input type="checkbox" name="material" value="wool"> Wool <span class="n" data-n="material:wool"></span></label>
+              <label class="check"><input type="checkbox" name="material" value="silk"> Silk <span class="n" data-n="material:silk"></span></label>
+              <label class="check"><input type="checkbox" name="material" value="cotton"> Cotton <span class="n" data-n="material:cotton"></span></label>
+              <label class="check"><input type="checkbox" name="material" value="linen"> Linen <span class="n" data-n="material:linen"></span></label>
+              <label class="check"><input type="checkbox" name="material" value="leather"> Leather <span class="n" data-n="material:leather"></span></label>
+            </fieldset>
+          </div>
+          <div class="filter-group">
+            <fieldset>
+              <legend>Category</legend>
+              <label class="check"><input type="checkbox" name="category" value="clothing"> Clothing <span class="n" data-n="category:clothing"></span></label>
+              <label class="check"><input type="checkbox" name="category" value="objects"> Objects <span class="n" data-n="category:objects"></span></label>
+            </fieldset>
+          </div>
+          <div class="filter-group" style="border:0;padding:0">
+            <fieldset>
+              <legend>Colour</legend>
+              <label class="check"><input type="checkbox" name="colour" value="camel"> Camel <span class="n" data-n="colour:camel"></span></label>
+              <label class="check"><input type="checkbox" name="colour" value="clay"> Clay <span class="n" data-n="colour:clay"></span></label>
+              <label class="check"><input type="checkbox" name="colour" value="olive"> Olive <span class="n" data-n="colour:olive"></span></label>
+              <label class="check"><input type="checkbox" name="colour" value="bone"> Bone <span class="n" data-n="colour:bone"></span></label>
+              <label class="check"><input type="checkbox" name="colour" value="ink"> Ink <span class="n" data-n="colour:ink"></span></label>
+            </fieldset>
+          </div>
+        </aside>
+        <ul class="grid" data-collection-grid aria-live="polite"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../">Aster <span class="amp">&amp;</span> Vale</a>
+          <p class="muted small" style="max-width:28ch;margin-top:var(--s-2)">Slow fashion atelier. Linienstraße 142, 10115 Berlin. Open Thu–Sat, 12–19h.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul><li><a href="../collection/">New In</a></li><li><a href="../collection/?category=clothing">Clothing</a></li><li><a href="../collection/?category=objects">Objects</a></li></ul>
+        </div>
+        <div>
+          <h4>Atelier</h4>
+          <ul><li><a href="../about/">About</a></li><li><a href="../journal/">Journal</a></li><li><a href="../#materials">Materials</a></li><li><a href="../#newsletter">Newsletter</a></li></ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul><li><a href="../contact/#delivery">Delivery &amp; returns</a></li><li><a href="../contact/#repairs">Repairs</a></li><li><a href="../contact/">Contact</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Aster &amp; Vale GmbH</span>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="../legal/#imprint">Imprint</a>
+          <a href="../legal/#privacy">Privacy</a>
+          <a href="../legal/#terms">Terms</a>
+        </nav>
+        <span>Made slowly. Worn often.</span>
+      </div>
+      <p class="footer-credits" data-photo-credits></p>
+    </div>
+  </footer>
+
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

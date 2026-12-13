@@ -1,14 +1,27 @@
 # Aster & Vale — storefront
 
-*Made slowly. Worn often.* A Berlin slow-fashion boutique: one homepage plus the interactive states needed to branch and capture flows. Dependency-free static site (HTML / CSS / vanilla JS) — open `index.html` from any static server; Scaff serves it directly.
+*Made slowly. Worn often.* A Berlin slow-fashion boutique. Dependency-free multi-page static site (HTML / CSS / vanilla JS) — serve the folder from any static host (GitHub Pages, Netlify, `python -m http.server`); Scaff serves it directly. No build step.
 
 ```
-index.html        page shell: home / collection / about / contact views, menu / search / quick view / bag dialogs
-css/styles.css    tokens + components (everything visual lives here)
-js/app.js         catalogue (incl. photo ids), URL-state sync, dialogs, filters, search, bag, newsletter, contact form
-assets/*.svg      local SVG art — now the offline fallback behind the photos
-docs/photo-picks.html  contact sheet of the Unsplash candidates considered per product (for re-picking)
+index.html                 home
+collection/index.html      the edition, with filters (?category=, ?material=, ?colour=)
+journal/index.html         journal index
+journal/{wool,lodz,repairs}/index.html   one file per entry
+about/  contact/  legal/   each index.html
+css/styles.css             tokens + components (everything visual lives here)
+js/app.js                  catalogue, shared dialogs (menu / search / quick view / bag), filters, search, bag, forms
+assets/*.svg               local SVG art — the offline fallback behind the photos
+docs/photo-picks.html      contact sheet of the Unsplash candidates considered per product
 ```
+
+## Pages and the shared shell
+
+Every page is a complete HTML file with its own `<title>`, description and URL, so it is crawlable and shareable without JavaScript. Two attributes tie a page to the shared script:
+
+- `<html data-root="../">` — the relative path back to the site root. All links and asset paths are written relative to it, so the site works from a sub-path (e.g. a GitHub Pages project site) as well as a domain root.
+- `<body data-page="contact">` — names the page for nav highlighting (`aria-current`) and page-specific behaviour (collection filters, contact form, newsletter).
+
+The **header and footer are repeated in each file** on purpose: they must exist without JS. When you change them, change them in all nine files (`grep -l 'class="nav"'`). The four **dialogs** (menu, search, quick view, bag) are JS-only, so `js/app.js` injects them once at the end of `<body>` on every page instead of duplicating that markup. Any element with `data-products="id,id"` (or `"home"`) is filled with product cards.
 
 ## Imagery
 
@@ -34,48 +47,43 @@ To swap a photo: pick a non-Unsplash+ image, paste its `photo-…` id into the c
 
 ## State URLs
 
-Every state is a query string on `/`, so it is directly loadable, back/forward-safe, and capturable. Params compose (e.g. a quick view over the collection).
+Pages are real paths; overlay and in-page state is a query string on whichever page you are on, so every state is directly loadable, back/forward-safe and capturable. Overlays compose with any page (`/about/?bag=open`).
 
 | State | URL |
 | --- | --- |
 | Homepage | `/` |
-| Collection (New In) | `/?view=collection` |
-| Collection, category | `/?view=collection&category=clothing` · `…&category=objects` |
-| Collection, filters open | `/?view=collection&filters=open` |
-| Collection, filters open **and applied** | `/?view=collection&filters=open&material=wool` (also `category=`, `colour=`; comma-join for several: `material=wool,silk`) |
-| Collection, no matches | `/?view=collection&filters=open&material=silk&category=objects` |
-| About | `/?view=about` |
-| Contact | `/?view=contact` |
-| Contact, help section (footer Help links) | `/?view=contact#delivery` · `…#repairs` · `…#sizing` · `…#visit` · `…#contact-form` |
-| Contact form, invalid | `/?view=contact&contact=invalid` |
-| Contact form, sent | `/?view=contact&contact=success` |
-| Contact, topic preselected | `/?view=contact&topic=repairs#contact-form` (`order`, `repairs`, `sizing`, `visit`, `other`) |
-| Legal (imprint · privacy · terms) | `/?view=legal` · `…#imprint` · `…#privacy` · `…#terms` |
-| Collection, piece not found (stale product link) | `/?view=collection&notice=not-found` — also where any unknown `?quickview=` id lands |
-| Quick view, size sold out | `/?quickview=alba-wool-coat&size=XS` (`soldOut` sizes: Alba XS, Ines S) |
-| Search, help result | `/?search=returns` (pages answer "returns", "repair", "size", "contact", "about", "newsletter", "imprint") |
-| Quick view, no size (Add disabled) | `/?quickview=alba-wool-coat` |
+| Collection (New In) | `/collection/` |
+| Collection, category | `/collection/?category=clothing` · `…?category=objects` |
+| Collection, filters open | `/collection/?filters=open` |
+| Collection, filters open **and applied** | `/collection/?filters=open&material=wool` (also `category=`, `colour=`; comma-join for several: `material=wool,silk`) |
+| Collection, no matches | `/collection/?filters=open&material=silk&category=objects` |
+| Collection, piece not found (stale product link) | `/collection/?notice=not-found` — also where any unknown `?quickview=` id on any page redirects |
+| Journal index · entry | `/journal/` · `/journal/wool/` · `/journal/lodz/` · `/journal/repairs/` |
+| About | `/about/` |
+| Contact | `/contact/` |
+| Contact, help section (footer Help links) | `/contact/#delivery` · `#repairs` · `#sizing` · `#visit` · `#contact-form` |
+| Contact form, invalid | `/contact/?contact=invalid` |
+| Contact form, sent | `/contact/?contact=success` |
+| Contact, topic preselected | `/contact/?topic=repairs#contact-form` (`order`, `repairs`, `sizing`, `visit`, `other`) |
+| Legal (imprint · privacy · terms) | `/legal/` · `#imprint` · `#privacy` · `#terms` |
+| Quick view, no size (Add disabled) | `/?quickview=alba-wool-coat` (any page) |
 | Quick view, size selected | `/?quickview=alba-wool-coat&size=M` |
-| Quick view, size guide open | `/?quickview=alba-wool-coat&guide=open` (sized clothing only; hidden for one-size pieces) |
+| Quick view, size sold out | `/?quickview=alba-wool-coat&size=XS` (`soldOut` sizes: Alba XS, Ines S) |
+| Quick view, size guide open | `/?quickview=alba-wool-coat&guide=open` (sized clothing only) |
 | Add-to-bag success drawer | `/?bag=added&item=alba-wool-coat&size=M` |
 | Add-to-bag success, one-size piece (size implied) | `/?bag=added&item=vale-leather-bag` |
 | Bag drawer (current contents) | `/?bag=open` |
 | Checkout step (simulated payment, needs a non-empty bag) | `/?bag=checkout` |
-| Order confirmation | `/?bag=confirmed` (shows the last placed order; a sample order when loaded directly) |
-| Journal index · entry | `/?view=journal` · `/?view=journal&entry=wool` (`wool`, `lodz`, `repairs`) |
-| Search overlay, empty | `/?search=` |
-| Search results for "wool" | `/?search=wool` |
-| Search, no results | `/?search=denim` |
-| Newsletter focused | `/?newsletter=focus` |
-| Newsletter invalid email | `/?newsletter=invalid` |
-| Newsletter success | `/?newsletter=success` |
+| Order confirmation | `/?bag=confirmed` (last placed order; a sample order when loaded directly) |
+| Search overlay, empty · results · help result · no results | `/?search=` · `/?search=wool` · `/?search=returns` · `/?search=denim` |
+| Newsletter focused · invalid · success | `/?newsletter=focus` · `/?newsletter=invalid` · `/?newsletter=success` (homepage only) |
 | Mobile menu open | `/?menu=open` (at ≤ 900px) |
 
-All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every state from `/`. Add new states there and in this table.
+All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every page and state from `/`. Add new states there and in this table.
 
-Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`. Sizes: `XS S M L` (clothing) or `One size` (objects, auto-selected). Anchors on the homepage: `#materials` (editorial), `#journal`, `#newsletter`; on Contact: `#visit`, `#contact-form`, `#delivery`, `#repairs`, `#sizing`.
+Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`. Sizes: `XS S M L` (clothing) or `One size` (objects, auto-selected). Anchors on the homepage: `#materials`, `#newsletter`; on Contact: `#visit`, `#contact-form`, `#delivery`, `#repairs`, `#sizing`; on Legal: `#imprint`, `#privacy`, `#terms`.
 
-**Link routing** — `?view=…#section` links pick the view, then scroll to the section (used by the footer Help column and the mobile menu). A plain `#section` link stays on the current view when its target is visible there (skip link, in-page anchors) and otherwise goes home first (footer Materials / Journal / Newsletter). Unknown `?view=` values fall back to the homepage.
+**Link routing** — links to other pages are ordinary navigation. Only `?…` links on the same page (bag, search, quick view, filters) are intercepted and applied with `pushState`, so overlays open without a reload. Hash links are native; from inside an open dialog they close the overlay first.
 
 ## Interaction rules
 
@@ -88,7 +96,7 @@ Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-
 - **Size guide** in the quick view is a `<details>` disclosure (not a page) so the chosen product and size stay in view; it is hidden for one-size pieces.
 - **Sold-out sizes** (`soldOut` on a product) render as dashed, struck-through pills with `aria-disabled`. They stay focusable: choosing one selects nothing and the note explains that editions aren't re-cut, with links to the newsletter (`?newsletter=focus`) and to the fit question on the contact form. A `bag=added` URL for a sold-out size adds nothing.
 - **Search** matches help pages (`PAGES` in `js/app.js`) as well as products, so "returns" or "repair" lands on the answer instead of "We don't make that".
-- **Unknown product ids** (`?quickview=…` that doesn't exist) redirect to the collection with `notice=not-found` rather than silently showing the homepage.
-- **Journal** (`JOURNAL` in `js/app.js`) is an index of three notes plus an article view with a hero, standfirst, body, "Pieces mentioned" cards and prev/next. The homepage editorial band's "Read about our wool" opens the `wool` entry. The imprint carries sample company details (directors, HRB, VAT id) — replace with the real ones before launch.
+- **Unknown product ids** (`?quickview=…` that doesn't exist) redirect (`location.replace`) to `/collection/?notice=not-found` rather than failing silently.
+- **Journal** is a static index (`journal/index.html`) plus one static file per entry with a hero, standfirst, body, "Pieces mentioned" cards (`data-products`) and prev/next. The homepage editorial band's "Read about our wool" opens `/journal/wool/`. New entries: copy an entry folder, edit the text, add it to the index, the search `PAGES` list and the state registry. The imprint carries sample company details (directors, HRB, VAT id) — replace with the real ones before launch.
 - **Filters** render counts per option, applied chips with remove buttons, "Clear all", a live result count, and an empty state.
 - **Search** filters name, material, colour and description as you type, highlights matches, and offers material suggestions when nothing matches. Bag contents persist in `sessionStorage`.
