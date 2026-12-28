@@ -40,6 +40,18 @@
       photo: { id: 'photo-1729774092713-3366cf46531d', by: 'Golden Horn Bridge', at: 'goldenhornbridge' },
       desc: 'A cross-back apron in washed linen with two deep pockets. Made from the offcuts of the Noor trouser.',
       details: { Fibre: '100% linen', 'Made in': 'Berlin, Germany', Run: '60 pieces', Care: 'Machine wash cool' } },
+    { id: 'pia-silk-scarf', name: 'Pia Silk Scarf', price: 85, material: 'silk', materialLabel: 'Sandwashed mulberry silk', category: 'clothing', colour: 'bone', colourLabel: 'Bone', sizes: ['One size'], low: [], tag: 'New', img: 'assets/pia.svg',
+      photo: { id: 'photo-1606259457945-67dc66271ee6', by: 'Susan Wilkinson', at: 'susan_wilkinson' },
+      desc: 'A long scarf cut from the same sandwashed silk as the Mira dress, with hand-rolled edges. 60 × 180 cm; wear it knotted, or loose over a coat.',
+      details: { Fibre: '100% mulberry silk', 'Made in': 'Berlin, Germany', Run: '50 pieces', Care: 'Hand wash cool, dry flat' } },
+    { id: 'elin-cotton-jacket', name: 'Elin Cotton Jacket', price: 175, material: 'cotton', materialLabel: 'Organic cotton drill', category: 'clothing', colour: 'olive', colourLabel: 'Olive', sizes: ['XS', 'S', 'M', 'L'], low: ['S'], img: 'assets/elin.svg',
+      photo: { id: 'photo-1544022613-e87ca75a784a', by: 'Toa Heftiba', at: 'heftiba' },
+      desc: 'A chore jacket in heavy organic cotton drill, garment-dyed so the olive softens first at the seams. Four patch pockets, corozo buttons, room for the Sol knit underneath.',
+      details: { Fibre: '100% organic cotton', 'Made in': 'Łódź, Poland', Run: '50 pieces', Care: 'Machine wash cool, line dry' } },
+    { id: 'hedda-leather-pouch', name: 'Hedda Leather Pouch', price: 75, material: 'leather', materialLabel: 'Vegetable-tanned leather', category: 'objects', colour: 'camel', colourLabel: 'Camel', sizes: ['One size'], low: [], img: 'assets/hedda.svg',
+      photo: { id: 'photo-1654773243379-7124ff85064f', by: 'Lesya Vasileva', at: 'vlesy' },
+      desc: 'A slim zip pouch cut from the offcuts of the Vale bag, in the same vegetable-tanned leather. Holds a phone, keys and a pen, and darkens with use.',
+      details: { Material: 'Vegetable-tanned cowhide', 'Made in': 'Florence, Italy', Run: '80 pieces', Care: 'Condition twice a year' } },
   ];
   /* Page imagery (hero + editorial) — same source, credited alongside the products. */
   const PAGE_PHOTOS = [
