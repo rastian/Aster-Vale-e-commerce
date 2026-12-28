@@ -28,7 +28,7 @@ To swap a photo: pick a non-Unsplash+ image, paste its `photo-…` id into the c
 
 **Controls** — min height `--tap 44px` on every button, link row, checkbox row, size pill and chip. Focus ring `--ring`: 2px paper gap + 2px ink, on `:focus-visible` (clay ring on invalid inputs). Disabled primary: bone fill, ink-soft text, `cursor: not-allowed`.
 
-**Motion** — `--ease cubic-bezier(.2,.7,.2,1)`, 160 / 260 / 420ms. Drawers slide 24px, overlays fade-up 10px, card images scale 1.025 on hover. `prefers-reduced-motion` collapses all to 1ms.
+**Motion** — `--ease cubic-bezier(.2,.7,.2,1)`, 160 / 260 / 420ms. Drawers slide 24px, overlays fade-up 10px, card images scale 1.025 on hover; the announcement bar fades up 6px once on load (`announce-in`, 900ms, 150ms delay, no loop). `prefers-reduced-motion` collapses all to 1ms.
 
 **Components** — announcement bar · sticky header (`.nav`, 72px / 64px mobile) · hero (7/5 grid, media first on mobile) · `.card` (4/5 frame, tag, hover "Quick view") · editorial band (5/4/3 grid, `.facts` list) · newsletter `.field` · collection toolbar + `.filters` aside + `.chip`s · native `<dialog>`s: `.menu` (left drawer), `.search` (top overlay), `.quickview` (centred, 2-col), `.drawer` bag (right).
 
@@ -61,6 +61,18 @@ Every state is a query string on `/`, so it is directly loadable, back/forward-s
 All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every state from `/`. Add new states there and in this table.
 
 Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`. Sizes: `XS S M L` (clothing) or `One size` (objects, auto-selected). Anchors: `#materials` (editorial), `#journal`, `#newsletter`.
+
+## Agent legibility
+
+The code must be as readable and operable for agents (coding agents editing it, browser agents driving it, assistive tech reading it) as the page is for a sighted visitor. Every change, visual or not, keeps these true:
+
+- **Named, stateful controls.** Every interactive element has an accessible name (`aria-label` or visible text) and exposes its state in the DOM: `aria-expanded` + `aria-controls` on toggles (see the filter toggle), `aria-invalid` on failed fields, `aria-disabled` + `aria-describedby` on blocked actions, `aria-busy` while working, `open` on `<dialog>`. Nothing is conveyed by colour, position or hover alone; the hover "Quick view" is a real `<button aria-label="Quick view: …">` and the card name is a link to the same state; the bag count has an sr-only twin (`data-bag-count-sr`).
+- **Stable hooks, not classes.** Script and markup meet only through `data-*` attributes. Behaviour: `data-action="open-menu | open-search | open-bag | close | toggle-filters | clear-filters | add-to-bag | checkout"`. Regions: `data-view="home | collection"`, `data-dialog="menu | search | quickview | bag"`, and one `data-*` per element the script writes into (`data-collection-grid`, `data-bag-lines`, `data-qv-name`, …). Classes carry style only, so a visual restyle never breaks a selector, and an agent can find any control by its hook without reading CSS.
+- **Every state has a URL.** Any new view, dialog, filter or message state gets a query param, a row in the table above, and a link in the hidden `#state-registry` nav (`data-state-registry`), so it can be loaded directly, captured, and reached by an agent that cannot click.
+- **Announcements are in the DOM.** Changes that a sighted visitor sees are also written to an `aria-live` region or `role="status"` (result count, search status, bag status, newsletter message), never only animated.
+- **Landmarks and headings first.** One `<main>`, labelled `<nav>`s, `<aside>` for filters, native `<dialog>` labelled by its heading (`aria-labelledby`). Every section has an `aria-labelledby` heading, so outline tools and agents can list the page without rendering it.
+- **Intent in comments.** `js/app.js` is organised in short, titled blocks; each block starts with one plain sentence saying what it owns. Non-obvious rules (why a default size is never assumed, why `bag=added` without `size=` adds nothing) are commented where they are enforced, and mirrored in "Interaction rules" below.
+- **This README is the map.** File paths, hook names, product ids and state URLs listed here are exact and kept in sync with the code. When adding a hook, state or rule, update the README in the same change.
 
 ## Interaction rules
 

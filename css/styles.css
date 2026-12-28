@@ -183,10 +183,22 @@ body:has(dialog[open]) { overflow: hidden; }
 .icon-btn .count:empty { display: none; }
 
 /* ---------- Announcement + header ---------- */
+/* The announcement is a role="status" <p>; it is always in the DOM and readable before the
+   animation runs. The reveal is a single slow fade-up on load (no loop, no marquee), and the
+   global prefers-reduced-motion rule collapses it to 1ms. The text sits in one <span> because
+   .announce is a grid: separate inline children would become separate grid rows. */
 .announce {
   background: var(--bone); color: var(--ink);
-  font-size: var(--text-xs); letter-spacing: 0.06em; text-align: center;
-  padding: var(--s-2) var(--gutter); min-height: 36px; display: grid; place-items: center;
+  font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.04em; text-align: center;
+  padding: var(--s-2) var(--gutter); min-height: 40px; display: grid; place-items: center;
+  border-bottom: var(--hairline);
+  animation: announce-in 900ms var(--ease) 150ms both;
+}
+.announce strong { font-weight: 600; color: var(--clay-ink); }
+@media (max-width: 760px) { .announce { font-size: 0.8125rem; letter-spacing: 0.02em; } } /* 13px: keeps one line at 390px */
+@keyframes announce-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
 }
 .header {
   position: sticky; top: 0; z-index: 20;
