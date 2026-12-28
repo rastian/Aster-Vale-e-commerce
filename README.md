@@ -60,7 +60,7 @@ Every state is a query string on `/`, so it is directly loadable, back/forward-s
 
 All of these are also listed as real links in the hidden `#state-registry` nav at the end of `index.html` (`aria-hidden`, `tabindex="-1"`, visually clipped), so crawlers and the Scaff canvas can discover every state from `/`. Add new states there and in this table.
 
-Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`, `pia-silk-scarf`, `elin-cotton-jacket`, `hedda-leather-pouch`. Sizes: `XS S M L` (clothing) or `One size` (objects and the Pia scarf, auto-selected). Anchors: `#materials` (editorial), `#journal`, `#stockists` (buy in person), `#newsletter`.
+Product ids: `alba-wool-coat`, `sol-rib-knit`, `mira-slip-dress`, `vale-leather-bag`, `ines-cotton-shirt`, `noor-linen-trouser`, `lune-wool-throw`, `tove-linen-apron`, `pia-silk-scarf`, `elin-cotton-jacket`, `hedda-leather-pouch`. Sizes: `XS S M L` (clothing) or `One size` (objects and the Pia scarf, auto-selected). Anchors: `#stockists` (buy in person), `#newsletter`. Journal and materials live under `journal/`.
 
 ## Interaction rules
 
